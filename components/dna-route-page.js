@@ -275,7 +275,7 @@ export default function DnaRoutePage({ page, slug }) {
             {resources.length>0&&<section style={{margin:'34px 0',padding:'24px 26px',background:'#eef4f1'}}><h2 style={{marginTop:0}}><b>Authoritative And Specialist Resources</b></h2><h3>Official Sources And Relevant Legal References</h3><ul>{resources.map(([label,href])=><li key={href}><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></section>}
 
             <h2><b>Trusted Legal Resources And Internal References</b></h2>
-            <p>For connected information, readers may also review <a href="https://qanoonhouse.com/" target="_blank" rel="noopener noreferrer">Qanoon House</a>, <a href="https://qanoon.online/" target="_blank" rel="noopener noreferrer">Qanoon Online</a>, <a href="https://karachilawyers.com.pk/" target="_blank" rel="noopener noreferrer">Karachi Lawyers</a> and, for marriage procedure, <a href="https://court-marriage.com/" target="_blank" rel="noopener noreferrer">Court-Marriage.com</a>.</p>
+            <p>For connected information, readers may also review <a href="https://qanoonhouse.com/" target="_blank" rel="noopener noreferrer">Qanoon House</a>, <a href="https://qanoon.online/" target="_blank" rel="noopener noreferrer">Qanoon Online</a>, Karachi Lawyers and, for marriage procedure, Court-Marriage.com.</p>
 
             <h2><b>Frequently Asked Questions</b></h2>
             {faqs.map(([question,answer])=><section key={question} style={{marginBottom:22}}><h3>{question}</h3><p>{answer}</p></section>)}

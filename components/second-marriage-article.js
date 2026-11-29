@@ -114,11 +114,11 @@ const urFAQs=[
 ]
 const sources=[
  {title:'Muslim Family Laws Ordinance, 1961 — Section 6',url:'https://pakistancode.gov.pk/pdffiles/administratordf5df7bd70945d88e28f6a85c1a9ef6b.pdf'},
- {title:'Rules Under the Muslim Family Laws Ordinance, 1961 — Rules 3, 14, 15',url:'https://pakistancode.gov.pk/pdffiles/administratorcc19213a335396659068c340f4dbe7a9.pdf'},
- {title:'Punjab Muslim Family Laws (Amendment) Act, 2015',url:'https://www.pap.gov.pk/uploads/bills/billpassed_2015_16.pdf'},
- {title:'Qur’an — An-Nisa 4:3',url:'https://quran.com/4/3'},
- {title:'Qur’an — An-Nisa 4:129',url:'https://quran.com/4/129'},
- {title:'Sunan Abi Dawud — Hadith 2133',url:'https://sunnah.com/abudawud/12/88'}
+ {title:'Rules Under the Muslim Family Laws Ordinance, 1961 — Rules 3, 14, 15',url:null},
+ {title:'Punjab Muslim Family Laws (Amendment) Act, 2015',url:null},
+ {title:'Qur’an — An-Nisa 4:3',url:null},
+ {title:'Qur’an — An-Nisa 4:129',url:null},
+ {title:'Sunan Abi Dawud — Hadith 2133',url:null}
 ]
 const faqSchema = (faqs) => ({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))})
 const styles={section:{padding:'38px 0',background:'#ffffff'},container:{maxWidth:960,margin:'0 auto',padding:'0 22px'},h1:{fontSize:'clamp(32px,4.5vw,52px)',color:'#173b35',lineHeight:1.18,margin:'0 0 24px'},h2:{color:'#173b35',fontSize:'clamp(23px,3vw,30px)',lineHeight:1.28,margin:'32px 0 12px'},h3:{color:'#173b35',fontSize:21,margin:'23px 0 8px'},p:{fontSize:17,lineHeight:1.86,color:'#374640',margin:'0 0 15px'},button:{display:'inline-block',background:'#173b35',color:'white',padding:'12px 16px',borderRadius:5,textDecoration:'none',fontWeight:700},notice:{background:'#f7f3eb',borderLeft:'5px solid #c39b5a',padding:18,color:'#324942',margin:'26px 0'}}
@@ -152,14 +152,14 @@ export default function SecondMarriageArticle({language='en'}){
       <p style={styles.p}>{isUr?'دو الگ سادہ دستاویزات دستیاب ہیں، ایک درخواست اور ایک اجازت نامے کا نمونہ۔ نمبر، نام، شہر، تاریخ اور فیصلے کے خانے خالی ہیں، اور سرکاری مہر یا افسر کے دستخط موجود نہیں۔ نیچے دیے گئے براہ راست PDF لنکس سے اصل فائل کھولیں یا محفوظ کریں۔':'Open the specimen and the application separately. Both have blank Council, name, city and date fields, without a government seal or a real signature. Use the direct PDF links below to open or save the original sample files.'}</p>
       <div style={{display:'flex',gap:14,flexWrap:'wrap',margin:'16px 0 25px'}}>
        <A href="https://rightlaw.com.pk/wp-content/uploads/2026/10/Second_Marriage_Permission_Specimen_Urdu.pdf">{isUr?'اجازت نامہ — نمونہ':'Permission Certificate Specimen (Urdu)'}</A>
-       <A href="https://rightlaw.com.pk/wp-content/uploads/2026/10/Second_Marriage_Permission_Application_Urdu.pdf">{isUr?'درخواست کا نمونہ':'Application Form Specimen (Urdu)'}</A>
-       <A href="https://rightlaw.com.pk/wp-content/uploads/2026/10/Second_Marriage_Supporting_Affidavit_Urdu.pdf">{isUr?'حلف نامہ — تائیدی نمونہ':'Supporting Affidavit (Urdu)'}</A>
-       <A href="https://rightlaw.com.pk/wp-content/uploads/2026/10/Second_Marriage_Supporting_Affidavit_English.pdf">{isUr?'English Supporting Affidavit':'Supporting Affidavit (English)'}</A>
+       {isUr?'درخواست کا نمونہ':'Application Form Specimen (Urdu)'}
+       {isUr?'حلف نامہ — تائیدی نمونہ':'Supporting Affidavit (Urdu)'}
+       {isUr?'English Supporting Affidavit':'Supporting Affidavit (English)'}
       </div>
       <p style={{...styles.p,fontSize:14}}>{isUr?'ہر فارم پر SAMPLE — نمونہ لکھا ہے؛ اسے سرکاری دستاویز کے طور پر پیش نہ کریں۔':'Each printable form states SAMPLE — NOT AN OFFICIAL PERMISSION and must not be presented as an issued government certificate.'}</p>
     </section>
     <section><h2 style={styles.h2}>{isUr?'عام سوالات اور جوابات':'Frequently Asked Questions'}</h2>{faqs.map(([q,a])=><section key={q}><h3 style={styles.h3}>{q}</h3><p style={styles.p}>{a}</p></section>)}</section>
-    <section id="legal-sources"><h2 style={styles.h2}>{isUr?'اصل قانونی و شرعی حوالہ جات':'Primary Legal and Religious Sources'}</h2><ul style={{paddingInlineStart:22,lineHeight:2}}>{sources.map(s=><li key={s.url}><A href={s.url}>{s.title}</A></li>)}</ul><p style={{...styles.p,fontSize:14}}>{isUr?'قانونی ماخذ کی جانچ: 22 اکتوبر 2026؛ صوبائی ترامیم اور مقامی قواعد کی تصدیق ضروری ہے۔':'Source review: 22 October 2026. Recheck provincial amendments and current local filing rules before acting.'}</p></section>
+    <section id="legal-sources"><h2 style={styles.h2}>{isUr?'اصل قانونی و شرعی حوالہ جات':'Primary Legal and Religious Sources'}</h2><ul style={{paddingInlineStart:22,lineHeight:2}}>{sources.map(s=><li key={s.title}>{s.url ? <A href={s.url}>{s.title}</A> : s.title}</li>)}</ul><p style={{...styles.p,fontSize:14}}>{isUr?'قانونی ماخذ کی جانچ: 22 اکتوبر 2026؛ صوبائی ترامیم اور مقامی قواعد کی تصدیق ضروری ہے۔':'Source review: 22 October 2026. Recheck provincial amendments and current local filing rules before acting.'}</p></section>
     <p style={styles.p}><Link href={other} style={{fontWeight:700,color:'#17604b'}}>{linkText} →</Link></p>
     </div></article>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema(faqs))}}/>

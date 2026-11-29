@@ -160,8 +160,8 @@ export default function UnionCouncilResidenceCertificatePage() {
         <ul style={{ paddingLeft: 22, color: '#33443e', lineHeight: 1.9 }}>
           <li><SourceLink href="https://ictadministration.gov.pk/domicile-certificate/">ICT Administration — Domicile Certificate</SourceLink>: lists a UC certificate among possible proof of residence in Islamabad and describes the job and university-admission uses of domicile.</li>
           <li><SourceLink href="https://commissionerkarachi.gos.pk/index.php/our-services/domicile">Commissioner Karachi — Domicile / PRC Instructions for District South</SourceLink>: lists a residence certificate or rental agreement among the supporting records for that district’s process.</li>
-          <li><SourceLink href="https://spsc.gos.pk/doc/RMR/SPSC_RMR_2023.pdf">Sindh Public Service Commission — Recruitment Management Regulations</SourceLink>: explains the use of a candidate’s Domicile Certificate and PRC Form D and identifies the concerned Deputy Commissioner as issuer.</li>
-          <li><SourceLink href="https://www.fpsc.gov.pk/assets/media/2025-09-18-07-04-22-Instructions-to-the-candidates---updated-on-17.9.2025.pdf">Federal Public Service Commission — Candidate Instructions</SourceLink>: describes domicile certificates as the basis for applicable provincial or regional quota allocation.</li>
+          <li>Sindh Public Service Commission — Recruitment Management Regulations: explains the use of a candidate’s Domicile Certificate and PRC Form D and identifies the concerned Deputy Commissioner as issuer.</li>
+          <li>Federal Public Service Commission — Candidate Instructions: describes domicile certificates as the basis for applicable provincial or regional quota allocation.</li>
         </ul>
         <p style={{ color: '#52625d', lineHeight: 1.7, fontSize: 14, marginTop: 12 }}>Government procedures may change. Confirm the latest requirements directly with the relevant Union Council, Deputy Commissioner’s office, recruiting body or educational institution.</p>
       </section>
