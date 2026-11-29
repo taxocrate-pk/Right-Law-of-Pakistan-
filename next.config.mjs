@@ -14,6 +14,7 @@ const nextConfig = {
       { source: '/nadra-succession-certificate-online-verification-fees/', destination: '/succession-certificate-in-pakistan-for-legal-heirs/', permanent: true },
       { source: '/divorce-or-talaq-in-islam-types-of-talaq-divorce/', destination: '/divorce-talaq-in-islam-types-and-quranic-references/', permanent: true },
       { source: '/best-female-family-divorce-khula-lawyers-in-karachi-islamabad-lahore/', destination: '/best-family-and-divorce-lawyer-and-lady-advocate-in-karachi-sobia-mohsin-shah-legal-expertise-in-family-law/', permanent: true },
+      { source: '/become-filer-in-pakistan-filer-guide-2026/', destination: '/fbr-income-tax-return-filing-lawyers-pakistan/', permanent: true },
     ]
   },
   async headers() {
