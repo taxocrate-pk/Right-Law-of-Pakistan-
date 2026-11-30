@@ -134,7 +134,7 @@ export default function DnaRoutePage({ page, slug }) {
   const context = contextByCategory[page.category] || 'The correct legal route depends on the facts, jurisdiction, documents and relief required. A structured review should take place before filing, registration or settlement.'
   const related = page.related || relatedByCategory[page.category] || []
   const resources = specialResources[slug] || []
-  const reviewer = reviewers[page.category] || 'Mohsin Ali Shah, Consulting Lawyer; Chairman, Qanoon Group'
+  const reviewer = (/karachi|hyderabad/i.test(String(slug || '')) ? reviewers[page.category] : null) || 'Mohsin Ali Shah, Consulting Lawyer; Chairman, Qanoon Group'
   const faqs = dissolution?.faqs || page.faqs || buildFaqs(page)
   // SEO DNA 3.0 refined pages opt in with page.reviewer + page.updated (credit block, schema, no generic template blocks)
   const reviewerProfile = page.reviewer ? reviewerProfiles[page.reviewer] : null
@@ -215,7 +215,7 @@ export default function DnaRoutePage({ page, slug }) {
             {isServicePage && isFamilyLaw && <section style={{margin:'28px 0',padding:'24px 26px',background:'#eef4f1',borderLeft:'3px solid #173b35'}}>
               <h2>Family Law Team By Region</h2>
               <h3>Relevant Lawyers Without Guessed Portraits</h3>
-              <p><strong>Karachi:</strong> Shankar Lal Kataria for family and matrimonial matters; Mohsin Ali Mirani for connected civil and family litigation; Zaheer Ahmed Qazi for Right Law family-law coordination; and Sobia Mohsin for family, matrimonial and documentation matters.</p>
+              {/karachi|hyderabad/i.test(String(slug || '')) && <p><strong>Karachi:</strong> Shankar Lal Kataria for family and matrimonial matters; Mohsin Ali Mirani for connected civil and family litigation; Zaheer Ahmed Qazi for Right Law family-law coordination; and Sobia Mohsin for family, matrimonial and documentation matters.</p>}
               <p><strong>Islamabad And Rawalpindi:</strong> Kashif Mumtaz, Advocate High Court, for local family-law representation and coordination.</p>
               <p><strong>Lahore:</strong> Junaid Kahloon, Advocate High Court, for local family-law matters.</p>
               <p><strong>Senior And Appellate Matters:</strong> Akhtar Rizvi, Advocate Supreme Court, is referenced only where senior or appellate involvement is genuinely relevant. Fayyaz Khan, Advocate Supreme Court, may be relevant for higher or appellate matters in Lahore, Islamabad and Multan.</p>
