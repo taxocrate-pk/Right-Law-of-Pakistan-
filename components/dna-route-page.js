@@ -6,6 +6,7 @@ import KarachiShortCta from './karachi-short-cta'
 import { firm } from '../lib/legal-data'
 import { mainServiceSections } from '../lib/main-service-sections'
 import { dissolutionPage } from '../lib/dissolution-page'
+import CreditBlock, { reviewerProfiles, reviewerSchema } from './credit-block'
 
 const contextByCategory = {
   'Family Law': 'Family matters can involve personal status, children, maintenance, dower, dowry, guardianship, visitation and court procedure at the same time. The legal route should be selected after reviewing the family record, current proceedings and immediate risks.',
@@ -131,10 +132,13 @@ export default function DnaRoutePage({ page, slug }) {
     ? 'Karachi offices: DHA Phase 7 and Gulistan-e-Jauhar. Call the central office number for an initial case assessment and document review.'
     : 'Head Office: G-9 Markaz, Islamabad. Karachi branches: DHA Phase 7 and Gulistan-e-Jauhar. Lahore branch: Chauburji. Call the central office number for an initial case assessment and document review.'
   const context = contextByCategory[page.category] || 'The correct legal route depends on the facts, jurisdiction, documents and relief required. A structured review should take place before filing, registration or settlement.'
-  const related = relatedByCategory[page.category] || []
+  const related = page.related || relatedByCategory[page.category] || []
   const resources = specialResources[slug] || []
   const reviewer = reviewers[page.category] || 'Advocate Mohsin Ali Shah'
   const faqs = dissolution?.faqs || page.faqs || buildFaqs(page)
+  // SEO DNA 3.0 refined pages opt in with page.reviewer + page.updated (credit block, schema, no generic template blocks)
+  const reviewerProfile = page.reviewer ? reviewerProfiles[page.reviewer] : null
+  const refined = Boolean(reviewerProfile && page.updated)
   const schema = {
     '@context':'https://schema.org',
     '@graph':[
@@ -142,7 +146,7 @@ export default function DnaRoutePage({ page, slug }) {
       ...(isServicePage
         ? [
             {'@type':'LegalService','@id':`https://rightlaw.pk/${slug}/#legalservice`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,areaServed:'Pakistan',provider:{'@id':'https://rightlaw.pk/#organization'}},
-            {'@type':'WebPage','@id':`https://rightlaw.pk/${slug}/#webpage`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,isPartOf:{'@id':'https://rightlaw.pk/#organization'},about:{'@id':`https://rightlaw.pk/${slug}/#legalservice`}},
+            {'@type':'WebPage','@id':`https://rightlaw.pk/${slug}/#webpage`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,isPartOf:{'@id':'https://rightlaw.pk/#organization'},about:{'@id':`https://rightlaw.pk/${slug}/#legalservice`},...(refined?{dateModified:page.updated,reviewedBy:reviewerSchema(reviewerProfile)}:{})},
             {'@type':'LocalBusiness','@id':'https://rightlaw.pk/#localbusiness',name:firm.name,url:'https://rightlaw.pk/',telephone:firm.phone,areaServed:['Karachi','Islamabad','Rawalpindi','Lahore','Pakistan']}
           ]
         : [{'@type':'WebPage','@id':`https://rightlaw.pk/${slug}/#webpage`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,isPartOf:{'@id':'https://rightlaw.pk/#organization'}}]),
@@ -182,7 +186,7 @@ export default function DnaRoutePage({ page, slug }) {
           <h3 style={{fontFamily:'Arial, Helvetica, sans-serif',fontSize:'clamp(18px,2.2vw,24px)',lineHeight:1.3,maxWidth:900,margin:'0 0 18px',color:'#e7efec'}}>Right Law Associates — Practical Legal Support Across Pakistan</h3>
           <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:17}}>{dissolution ? dissolution.hero : isServicePage ? `Right Law Associates offers consultation, document review, drafting and legal representation for ${page.title.toLowerCase()}. Discuss your circumstances with our lawyers so we can assess the appropriate legal work, documents and forum for your matter.` : page.description}</p>
           {isServicePage && <h3 style={{color:'#fff',marginTop:20}}>More Than Four Decades Of Legal Experience</h3>}
-          {isServicePage && <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}><strong>More Than Four Decades Of Experience.</strong> Advocate High Court Mohsin Ali Shah has practised since 1985, bringing 40+ years of legal experience to our team.</p>}
+          {isServicePage && <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}><strong>More Than Four Decades Of Experience.</strong> {refined ? 'Consulting Lawyer Mohsin Ali Shah, Chairman of Qanoon Group,' : 'Advocate High Court Mohsin Ali Shah'} has practised since 1985, bringing 40+ years of legal experience to our team.</p>}
           <h3 style={{color:'#fff',marginTop:20}}>Offices And Consultation</h3>
           <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}>{officeSummary} Call <a style={{color:'#fff',fontWeight:700}} href="https://wa.me/923331127835">{firm.phone}</a>.</p>
           <div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:28}}><Link href="/contact/" className="button button-gold">Consult A Lawyer</Link><a href="https://wa.me/923331127835" className="button button-outline-light">Call +92 333 1127835</a></div>
@@ -227,10 +231,13 @@ export default function DnaRoutePage({ page, slug }) {
 
             {isServicePage && isRoutineMatrimonial && <section style={{margin:'28px 0',padding:'24px 26px',background:'#eef4f1',borderLeft:'3px solid #173b35'}}><h2>Marriage Service Legal Team</h2><h3>Local Lawyer Assignment Without Guessed Portraits</h3><p>Right Law Associates assigns marriage-service work through the relevant local team. Karachi assignments include Shankar Lal Kataria, Mohsin Ali Mirani, Zaheer Ahmed Qazi and Sobia Mohsin; Islamabad and Rawalpindi matters are assigned through Kashif Mumtaz, Advocate High Court; Lahore matters are assigned through Junaid Kahloon. Lawyer portraits are displayed only when a genuine identified image is available in the approved site assets.</p></section>}
 
-            {(dissolution?.sections || mainServiceSections[slug] || []).map(([title, subtitle, copy]) => <section key={title}><h2>{title}</h2><h3>{subtitle}</h3><p>{copy}</p></section>)}
+            {(dissolution?.sections || mainServiceSections[slug] || []).map(([title, subtitle, copy, table]) => <section key={title}><h2>{title}</h2>{subtitle && <h3>{subtitle}</h3>}<p>{copy}</p>{table && <div role="region" aria-label={table.caption} tabIndex={0} style={{overflowX:'auto'}}><table style={{width:'100%',minWidth:520,borderCollapse:'collapse',margin:'18px 0 30px'}}><caption style={{textAlign:'left',fontWeight:700,paddingBottom:12}}>{table.caption}</caption><thead><tr>{table.headings.map(h=><th key={h} scope="col" style={head}>{h}</th>)}</tr></thead><tbody>{table.rows.map(row=><tr key={row[0]}>{row.map((c,i)=>i===0?<th key={c} scope="row" style={head}>{c}</th>:<td key={c} style={cell}>{c}</td>)}</tr>)}</tbody></table></div>}</section>)}
+
+            {refined && <SectionImage slug={slug} index={0} />}
 
             {dissolution && <section><h2>Dissolution Of Marriage In Pakistan: Compare The Legal Work</h2><h3>Document Review, Petition And Connected Claims</h3><div className="dissolution-table" tabIndex={0} role="region" aria-label="Dissolution legal work comparison"><table style={{width:'100%',borderCollapse:'collapse'}}><thead><tr><th style={head}>Work</th><th style={head}>Purpose</th><th style={head}>Records To Review</th></tr></thead><tbody>{[['Initial Consultation','Assess the proposed dissolution route and scope.','Nikah Nama, chronology and identification.'],['Petition And Representation','Prepare the requested relief and manage court steps.','Jurisdiction details, addresses, pleadings and evidence.'],['Connected Family Claims','Review dower, maintenance, custody or visitation issues.','Financial records, child documents and existing orders.'],['Post-Decree Documentation','Identify relevant record and follow-up requirements.','Complete decree and authority correspondence.']].map(row=><tr key={row[0]}>{row.map(c=><td key={c} style={cell}>{c}</td>)}</tr>)}</tbody></table></div><h2>Legislation For Dissolution Of Marriage In Pakistan</h2><h3>Official Source And Provincial Procedure</h3><p>Read the <a href="https://pakistancode.gov.pk/pdffiles/administratorfb32d6015ae887e6d6b85018961842ea.pdf" target="_blank" rel="noopener noreferrer">Dissolution Of Muslim Marriages Act, 1939</a> on Pakistan Code alongside the applicable provincial Family Courts legislation and court directions. Our <Link href="/divorce-law/">divorce guidance</Link>, <Link href="/maintenance-in-pakistan/">maintenance services</Link> and <Link href="/child-custody/">child custody guidance</Link> cover connected matters.</p></section>}
 
+            {!refined && <>
             <h2><b>Key Issues In {page.title}</b></h2>
             <p>The following issues should be reviewed separately where necessary:</p>
             <ul>{page.topics.map((topic)=><li key={topic}><strong>{topic}:</strong> documents, procedure, remedies, risk and the correct forum should be checked before action is taken.</li>)}</ul>
@@ -270,17 +277,20 @@ export default function DnaRoutePage({ page, slug }) {
               <tr><td style={cell}>Execution</td><td style={cell}>Drafting, filing, representation and follow-up.</td><td style={cell}>Documented next steps and coordination.</td></tr>
             </tbody></table></div>
 
+            </>}
+
             {related.length>0&&<section style={{margin:'34px 0',padding:'24px 26px',background:'#f7f3eb'}}><h2 style={{marginTop:0}}><b>Related RightLaw.pk Legal Guides</b></h2><p>These pages provide more specific guidance on connected issues:</p><ul>{related.map(([label,href])=><li key={href}><Link href={href}>{label}</Link></li>)}</ul></section>}
 
             {resources.length>0&&<section style={{margin:'34px 0',padding:'24px 26px',background:'#eef4f1'}}><h2 style={{marginTop:0}}><b>Authoritative And Specialist Resources</b></h2><h3>Official Sources And Relevant Legal References</h3><ul>{resources.map(([label,href])=><li key={href}><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul></section>}
 
+            {page.officialSources ? <section><h2><b>Official Sources</b></h2><ul>{page.officialSources.map(([label,href])=><li key={href}><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>{page.networkLink && <p>Further reading: <a href={page.networkLink[1]} target="_blank" rel="noopener noreferrer">{page.networkLink[0]}</a>.</p>}</section> : <>
             <h2><b>Trusted Legal Resources And Internal References</b></h2>
-            <p>For connected information, readers may also review <a href="https://qanoonhouse.com/" target="_blank" rel="noopener noreferrer">Qanoon House</a>, <a href="https://qanoon.online/" target="_blank" rel="noopener noreferrer">Qanoon Online</a>, Karachi Lawyers and, for marriage procedure, Court-Marriage.com.</p>
+            <p>For connected information, readers may also review <a href="https://qanoonhouse.com/" target="_blank" rel="noopener noreferrer">Qanoon House</a>, <a href="https://qanoon.online/" target="_blank" rel="noopener noreferrer">Qanoon Online</a>, Karachi Lawyers and, for marriage procedure, Court-Marriage.com.</p></>}
 
             <h2><b>Frequently Asked Questions</b></h2>
             {faqs.map(([question,answer])=><section key={question} style={{marginBottom:22}}><h3>{question}</h3><p>{answer}</p></section>)}
 
-            <section style={{margin:'36px 0 0',padding:24,background:'#eef4f1',borderLeft:'3px solid #173b35'}}><h2 style={{marginTop:0}}><b>Editorial Responsibility — {reviewer}</b></h2><h3>Professional Context And Case-Specific Advice</h3><p>This page provides general legal information within the Right Law Associates editorial process. Case-specific advice requires review of the actual facts, documents, jurisdiction and current procedural position.</p></section>
+            {refined ? <CreditBlock reviewer={reviewerProfile} updated={page.updated} note="This page provides general legal information. Case-specific advice requires review of the actual facts, documents, jurisdiction and current procedural position." /> : <section style={{margin:'36px 0 0',padding:24,background:'#eef4f1',borderLeft:'3px solid #173b35'}}><h2 style={{marginTop:0}}><b>Editorial Responsibility — {reviewer}</b></h2><h3>Professional Context And Case-Specific Advice</h3><p>This page provides general legal information within the Right Law Associates editorial process. Case-specific advice requires review of the actual facts, documents, jurisdiction and current procedural position.</p></section>}
 
             <div style={{marginTop:40,padding:28,background:'#f7f3eb',borderLeft:'3px solid #c49a5a'}}><h2 style={{marginTop:0}}><b>Discuss {page.title} With A Lawyer</b></h2><p>Contact Right Law Associates with the city, a short summary of the matter and the key documents available.</p><Link href="/contact/" className="button button-dark">Contact Right Law Associates</Link></div>
           </article>

@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   if (!page) return {}
 
   return {
-    title: page.metaTitle || page.title,
+    title: page.metaTitle && page.updated ? { absolute: page.metaTitle } : (page.metaTitle || page.title),
     description: page.description,
     alternates: { canonical: `https://rightlaw.pk/${slug}/` },
     openGraph: {
