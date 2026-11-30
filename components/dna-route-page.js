@@ -134,7 +134,7 @@ export default function DnaRoutePage({ page, slug }) {
   const context = contextByCategory[page.category] || 'The correct legal route depends on the facts, jurisdiction, documents and relief required. A structured review should take place before filing, registration or settlement.'
   const related = page.related || relatedByCategory[page.category] || []
   const resources = specialResources[slug] || []
-  const reviewer = reviewers[page.category] || 'Advocate Mohsin Ali Shah'
+  const reviewer = reviewers[page.category] || 'Mohsin Ali Shah, Consulting Lawyer; Chairman, Qanoon Group'
   const faqs = dissolution?.faqs || page.faqs || buildFaqs(page)
   // SEO DNA 3.0 refined pages opt in with page.reviewer + page.updated (credit block, schema, no generic template blocks)
   const reviewerProfile = page.reviewer ? reviewerProfiles[page.reviewer] : null
@@ -186,10 +186,10 @@ export default function DnaRoutePage({ page, slug }) {
           <h3 style={{fontFamily:'Arial, Helvetica, sans-serif',fontSize:'clamp(18px,2.2vw,24px)',lineHeight:1.3,maxWidth:900,margin:'0 0 18px',color:'#e7efec'}}>Right Law Associates — Practical Legal Support Across Pakistan</h3>
           <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:17}}>{dissolution ? dissolution.hero : isServicePage ? `Right Law Associates offers consultation, document review, drafting and legal representation for ${page.title.toLowerCase()}. Discuss your circumstances with our lawyers so we can assess the appropriate legal work, documents and forum for your matter.` : page.description}</p>
           {isServicePage && <h3 style={{color:'#fff',marginTop:20}}>More Than Four Decades Of Legal Experience</h3>}
-          {isServicePage && <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}><strong>More Than Four Decades Of Experience.</strong> {refined ? 'Consulting Lawyer Mohsin Ali Shah, Chairman of Qanoon Group,' : 'Advocate High Court Mohsin Ali Shah'} has practised since 1985, bringing 40+ years of legal experience to our team.</p>}
+          {isServicePage && <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}><strong>More Than Four Decades Of Experience.</strong> Consulting Lawyer Mohsin Ali Shah, Chairman of Qanoon Group, has practised since 1985, bringing 40+ years of legal experience to our team.</p>}
           <h3 style={{color:'#fff',marginTop:20}}>Offices And Consultation</h3>
           <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}>{officeSummary} Call <a style={{color:'#fff',fontWeight:700}} href="https://wa.me/923331127835">{firm.phone}</a>.</p>
-          <div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:28}}><Link href="/contact/" className="button button-gold">Consult A Lawyer</Link><a href="https://wa.me/923331127835" className="button button-outline-light">Call +92 333 1127835</a></div>
+          <div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:28}}><Link href="/contact/" className="button button-gold">Consult A Lawyer</Link><a href="https://wa.me/923331127835" className="button button-outline-light">WhatsApp +92 333 1127835</a></div>
         </div>
       </section>
 

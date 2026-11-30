@@ -1,11 +1,13 @@
 import LegalSite from '../components/legal-site'
+import { faqs } from '../lib/legal-data'
+import { reviewerProfiles, webPageSchema } from '../components/credit-block'
 
 export const metadata = {
-  title: 'Family Lawyers in Pakistan | Property, Corporate & Tax Lawyers',
+  title: { absolute: 'Right Law Associates – Family & Property Lawyers in Pakistan' },
   description: 'Family lawyers in Pakistan for divorce, Khula and custody, and property lawyers in Pakistan for title and inheritance disputes. Corporate and tax lawyers too.',
   alternates: { canonical: 'https://rightlaw.pk/' },
   openGraph: {
-    title: 'Family Lawyers in Pakistan | Property, Corporate & Tax Lawyers',
+    title: 'Right Law Associates – Family & Property Lawyers in Pakistan',
     description: 'Family lawyers in Pakistan for divorce, Khula and custody, and property lawyers in Pakistan for title and inheritance disputes. Corporate and tax lawyers too.',
     url: 'https://rightlaw.pk/',
     siteName: 'Right Law Associates',
@@ -35,6 +37,8 @@ export default function Page() {
         provider: { '@id': 'https://rightlaw.pk/#organization' },
         serviceType: ['Family Law', 'Property Law', 'Corporate Law', 'Tax Law', 'Civil Law', 'Succession Law'],
       },
+      webPageSchema({ url: 'https://rightlaw.pk/', name: 'Right Law Associates – Family & Property Lawyers in Pakistan', description: metadata.description, reviewer: reviewerProfiles.mohsin, updated: '2026-11-30' }),
+      { '@type': 'FAQPage', '@id': 'https://rightlaw.pk/#faq', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
       {
         '@type': 'WebSite',
         '@id': 'https://rightlaw.pk/#website',

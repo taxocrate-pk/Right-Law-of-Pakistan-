@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Footer } from '../../components/legal-site'
+import CreditBlock, { reviewerProfiles, webPageSchema } from '../../components/credit-block'
 
 export const metadata = {
   title: { absolute: 'Union Council Residence Verification Certificate - Free Download | RightLaw.pk' },
@@ -20,8 +21,27 @@ function SourceLink({ href, children }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" style={sourceLink}>{children}</a>
 }
 
+const UPDATED = '2026-11-30'
+const PAGE_URL = 'https://rightlaw.pk/union-council-residence-verification-certificate/'
+const faqs = [
+  ['Does This Union Council Certificate Give Me A Domicile?', 'No. It may support an application by verifying local residence, if the domicile authority accepts or requests it. The competent authority separately decides and issues a domicile certificate under the applicable rules. A UC certificate by itself does not establish a right to a district or provincial quota.'],
+  ['Is A UC Certificate The Same As A Sindh PRC?', 'No. Sindh PRC Form D is a separate document. Sindh Public Service Commission rules identify the concerned Deputy Commissioner as the issuing authority for the candidate’s domicile and PRC. A UC residence certificate may be supporting evidence if the district office asks for it.'],
+  ['Will Every Job Or University Accept This Sample?', 'No. The recruiting body or educational institution sets its own document rules. Some procedures require an official domicile or PRC and do not list a UC certificate as a substitute. Check the current advertisement, prospectus or written checklist before applying.'],
+  ['Does Every Union Council Issue This Certificate?', 'Local services and names can differ. Ask the UC covering your residential address whether it issues this kind of verification, what evidence it requires and whether another office handles the request. A certificate from a different jurisdiction may not satisfy the receiving authority.'],
+  ['Who Issues A Domicile Certificate?', 'A domicile certificate is issued under section 17 of the Pakistan Citizenship Act, 1951 and the Pakistan Citizenship Rules, 1952, normally by the Deputy Commissioner of the district where the applicant lives; in Islamabad the ICT Administration handles it. The Union Council does not issue domicile, but its residence certificate may be one of the supporting documents.'],
+]
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webPageSchema({ url: PAGE_URL, name: 'Union Council Residence Verification Certificate - Free Download', description: metadata.description, reviewer: reviewerProfiles.mohsin, updated: UPDATED }),
+    { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rightlaw.pk/' }, { '@type': 'ListItem', position: 2, name: 'Civil Certificates', item: 'https://rightlaw.pk/civil-certificates-in-pakistan/' }, { '@type': 'ListItem', position: 3, name: 'Residence Verification Certificate', item: PAGE_URL }] },
+  ],
+}
+
 export default function UnionCouncilResidenceCertificatePage() {
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <main className="dna-route-page">
       <nav aria-label="Breadcrumb" style={{ background: '#f7f3eb', borderBottom: '1px solid #e3ddd2' }}>
         <div className="container" style={{ paddingTop: 12, paddingBottom: 12 }}>
@@ -67,15 +87,15 @@ export default function UnionCouncilResidenceCertificatePage() {
           <li><strong>Other local applications:</strong> a public office may request address verification for a locality-based service or record. Use the certificate only for the purpose and format stated by that office.</li>
         </ul>
 
-        <h2 style={{ color: '#173b35', fontSize: 28, lineHeight: 1.25, margin: '30px 0 12px' }}>How It Can Support A Domicile Application</h2>
+        <h2 style={{ color: '#173b35', fontSize: 28, lineHeight: 1.25, margin: '30px 0 12px' }}>Can It Support A Domicile Application?</h2>
         <p style={{ color: '#33443e', lineHeight: 1.75, margin: '0 0 14px' }}>
-          A domicile certificate is the formal document used to establish a person’s domicile for purposes such as recruitment or education where the applicable rules require it. The authority issuing domicile decides what evidence it needs. A local residence certificate may help show that the address falls within the relevant area, but it does not itself grant domicile or guarantee that an application will be approved.
+          Yes, as supporting evidence only. A domicile certificate is granted under section 17 of the Pakistan Citizenship Act, 1951 to a person who has ordinarily resided in Pakistan for at least one year before applying, and the issuing office, usually the Deputy Commissioner, decides what proof of residence it needs. A Union Council certificate can help prove the address. A domicile certificate is the formal document used to establish a person’s domicile for purposes such as recruitment or education where the applicable rules require it. The authority issuing domicile decides what evidence it needs. A local residence certificate may help show that the address falls within the relevant area, but it does not itself grant domicile or guarantee that an application will be approved.
         </p>
         <p style={{ color: '#33443e', lineHeight: 1.75, margin: '0 0 18px' }}>
           The Islamabad Capital Territory Administration, for example, lists a Union Council certificate among several possible proofs of Islamabad residence for its domicile process, alongside documents such as an allotment letter, registry, lease agreement or other accepted proof. It also publishes separate requirements concerning the age of proof, utility bills and personal appearance. These are ICT-specific directions; they should not be treated as the rules for Karachi or another district.
         </p>
 
-        <h2 style={{ color: '#173b35', fontSize: 28, lineHeight: 1.25, margin: '30px 0 12px' }}>How It Relates To A Sindh PRC</h2>
+        <h2 style={{ color: '#173b35', fontSize: 28, lineHeight: 1.25, margin: '30px 0 12px' }}>Is It The Same As A Sindh PRC?</h2>
         <p style={{ color: '#33443e', lineHeight: 1.75, margin: '0 0 14px' }}>
           In Sindh, PRC commonly refers to a Permanent Residence Certificate, including Form D used in relevant recruitment and eligibility procedures. The Sindh Public Service Commission’s rules require candidates to provide their own Domicile Certificate and PRC Form D issued by the concerned Deputy Commissioner. The rules also use the PRC address to assess the claimed place of residence and, in applicable cases, urban or rural status.
         </p>
@@ -155,6 +175,11 @@ export default function UnionCouncilResidenceCertificatePage() {
         <h3 style={{ color: '#173b35', fontSize: 20, margin: '20px 0 8px' }}>Does Every Union Council Issue This Certificate?</h3>
         <p style={{ color: '#33443e', lineHeight: 1.75, margin: '0 0 14px' }}>Local services and names can differ. Ask the UC covering your residential address whether it issues this kind of verification, what evidence it requires and whether another office handles the request. A certificate from a different jurisdiction may not satisfy the receiving authority.</p>
 
+        <h3 style={{ color: '#173b35', fontSize: 20, margin: '20px 0 8px' }}>Who Issues A Domicile Certificate?</h3>
+        <p style={{ color: '#33443e', lineHeight: 1.75, margin: '0 0 14px' }}>A domicile certificate is issued under section 17 of the Pakistan Citizenship Act, 1951 and the Pakistan Citizenship Rules, 1952, normally by the Deputy Commissioner of the district where the applicant lives; in Islamabad the ICT Administration handles it. The Union Council does not issue domicile, but its residence certificate may be one of the supporting documents.</p>
+
+        <p style={{ color: '#33443e', lineHeight: 1.75, margin: '24px 0 14px' }}>Related civil-record guides: <Link href="/marriage-registration-certificate/" style={sourceLink}>Marriage Registration Certificate</Link>, <Link href="/b-form-nadra-importance-of-b-form-in-pakistan/" style={sourceLink}>NADRA B-Form</Link> and <Link href="/nadra-computerized-death-certificate-online-verification-check/" style={sourceLink}>NADRA Death Certificate</Link>.</p>
+
         <h2 style={{ color: '#173b35', fontSize: 28, lineHeight: 1.25, margin: '34px 0 12px' }}>Official Government References</h2>
         <p style={{ color: '#33443e', lineHeight: 1.75, margin: '0 0 12px' }}>These official references illustrate why the receiving authority’s local checklist matters:</p>
         <ul style={{ paddingLeft: 22, color: '#33443e', lineHeight: 1.9 }}>
@@ -164,6 +189,7 @@ export default function UnionCouncilResidenceCertificatePage() {
           <li><SourceLink href="https://www.fpsc.gov.pk/assets/media/2025-09-18-07-04-22-Instructions-to-the-candidates---updated-on-17.9.2025.pdf">Federal Public Service Commission — Candidate Instructions</SourceLink>: describes domicile certificates as the basis for applicable provincial or regional quota allocation.</li>
         </ul>
         <p style={{ color: '#52625d', lineHeight: 1.7, fontSize: 14, marginTop: 12 }}>Government procedures may change. Confirm the latest requirements directly with the relevant Union Council, Deputy Commissioner’s office, recruiting body or educational institution.</p>
+        <CreditBlock reviewer={reviewerProfiles.mohsin} updated={UPDATED} note="This page provides general information on residence and domicile records. Requirements are set by the receiving authority and can change." />
       </section>
     </main>
     <Footer />
