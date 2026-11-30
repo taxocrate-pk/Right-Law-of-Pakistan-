@@ -114,8 +114,8 @@ const urFAQs=[
 ]
 const sources=[
  {title:'Muslim Family Laws Ordinance, 1961 — Section 6',url:'https://pakistancode.gov.pk/pdffiles/administratordf5df7bd70945d88e28f6a85c1a9ef6b.pdf'},
- {title:'Rules Under the Muslim Family Laws Ordinance, 1961 — Rules 3, 14, 15',url:null},
- {title:'Punjab Muslim Family Laws (Amendment) Act, 2015',url:null},
+ {title:'Rules Under the Muslim Family Laws Ordinance, 1961 — Rules 3, 14, 15',url:'https://pakistancode.gov.pk/pdffiles/administratorcc19213a335396659068c340f4dbe7a9.pdf'},
+ {title:'Punjab Muslim Family Laws (Amendment) Act, 2015',url:'https://www.pap.gov.pk/uploads/bills/billpassed_2015_16.pdf'},
  {title:'Qur’an — An-Nisa 4:3',url:null},
  {title:'Qur’an — An-Nisa 4:129',url:null},
  {title:'Sunan Abi Dawud — Hadith 2133',url:null}
