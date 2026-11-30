@@ -23,7 +23,7 @@ export default function Page() {
         name: 'Right Law Associates (Pvt) Limited',
         alternateName: 'RightLaw.pk',
         url: 'https://rightlaw.pk/',
-        telephone: '+92 333 1127830',
+        telephone: '+92 333 1127835',
       },
       {
         '@type': 'LegalService',
@@ -31,7 +31,7 @@ export default function Page() {
         name: 'Right Law Associates',
         url: 'https://rightlaw.pk/',
         areaServed: 'Pakistan',
-        telephone: '+92 333 1127830',
+        telephone: '+92 333 1127835',
         provider: { '@id': 'https://rightlaw.pk/#organization' },
         serviceType: ['Family Law', 'Property Law', 'Corporate Law', 'Tax Law', 'Civil Law', 'Succession Law'],
       },

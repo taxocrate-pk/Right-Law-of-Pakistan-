@@ -32,7 +32,7 @@ export default function PropertyCityPage({ page }) {
         <p className="eyebrow gold">Property Law • {page.city}</p>
         <h1>{page.h1}</h1>
         <p className="hero-lede">{page.intro}</p>
-        <div className="hero-actions"><Link href="/contact/" className="button button-gold">Consult A Property Lawyer</Link><a href={`tel:${page.phone || firm.phone}`} className="button button-outline-light">Call {page.phone || firm.phone}</a><a href={`https://wa.me/${(page.phone || firm.phone).replace(/\D/g,'')}`} className="text-link light-link">WhatsApp</a></div>
+        <div className="hero-actions"><Link href="/contact/" className="button button-gold">Consult A Property Lawyer</Link><a href={`https://wa.me/${String(page.phone || firm.phone).replace(/\D/g, "").replace(/^0/, "92")}`} className="button button-outline-light">Call {page.phone || firm.phone}</a><a href={`https://wa.me/${(page.phone || firm.phone).replace(/\D/g,'')}`} className="text-link light-link">WhatsApp</a></div>
       </div></section>
       <article className="section family-article"><div className="container family-article-inner">
         <Image className="property-content-image" src={`/images/${page.slug}.webp`} width={1600} height={700} sizes="(max-width: 800px) 100vw, 940px" priority alt={page.bannerAlt || `${page.serviceName} title graphic`} style={{ width: '100%', height: 'auto' }} />
@@ -66,7 +66,7 @@ export default function PropertyCityPage({ page }) {
         <h2>Discuss Your {page.city} Property Matter</h2>
         <h3>Send the Property Location, Chronology and Documents</h3>
         <p>Send the available title papers, agreements, notices, court orders and a short chronology. We will identify the missing record, likely forum and practical next step before recommending litigation or a transaction.</p>
-        <div className="hero-actions"><Link href="/contact/" className="button button-gold">Request Property Advice</Link><a href={`tel:${page.phone || firm.phone}`} className="button button-dark">Call {page.phone || firm.phone}</a></div>
+        <div className="hero-actions"><Link href="/contact/" className="button button-gold">Request Property Advice</Link><a href={`https://wa.me/${String(page.phone || firm.phone).replace(/\D/g, "").replace(/^0/, "92")}`} className="button button-dark">Call {page.phone || firm.phone}</a></div>
       </div></article>
     </main><Footer />
   </>

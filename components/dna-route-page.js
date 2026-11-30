@@ -156,7 +156,7 @@ export default function DnaRoutePage({ page, slug }) {
     {
       '@type':['LegalService','LocalBusiness'], '@id':'https://rightlaw.pk/#dha-office',
       name:'Right Law Associates — DHA Karachi Office', url:'https://rightlaw.pk/contact/',
-      telephone:'+923316644789', address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiDha.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},
+      telephone:'+923331127835', address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiDha.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},
       parentOrganization:{'@id':'https://rightlaw.pk/#organization'}
     },
     {
@@ -184,8 +184,8 @@ export default function DnaRoutePage({ page, slug }) {
           {isServicePage && <h3 style={{color:'#fff',marginTop:20}}>More Than Four Decades Of Legal Experience</h3>}
           {isServicePage && <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}><strong>More Than Four Decades Of Experience.</strong> Advocate High Court Mohsin Ali Shah has practised since 1985, bringing 40+ years of legal experience to our team.</p>}
           <h3 style={{color:'#fff',marginTop:20}}>Offices And Consultation</h3>
-          <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}>{officeSummary} Call <a style={{color:'#fff',fontWeight:700}} href="tel:+923331127830">{firm.phone}</a>.</p>
-          <div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:28}}><Link href="/contact/" className="button button-gold">Consult A Lawyer</Link><a href="tel:+923331127830" className="button button-outline-light">Call +92 333 1127830</a></div>
+          <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}>{officeSummary} Call <a style={{color:'#fff',fontWeight:700}} href="https://wa.me/923331127835">{firm.phone}</a>.</p>
+          <div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:28}}><Link href="/contact/" className="button button-gold">Consult A Lawyer</Link><a href="https://wa.me/923331127835" className="button button-outline-light">Call +92 333 1127835</a></div>
         </div>
       </section>
 
@@ -196,8 +196,8 @@ export default function DnaRoutePage({ page, slug }) {
       {dissolution && <section style={{background:'#fff'}}><div className="container" style={{paddingTop:26}}>
         <h2>Karachi Consultation For Dissolution Of Marriage</h2>
         <h3>DHA Phase 7 And Gulistan-e-Jauhar Offices</h3>
-        <p><strong>DHA Phase 7:</strong> {firm.offices.karachiDha.address}. Arrange an appointment on <a href="tel:+923316644789">+92 331 6644789</a> or <a href="https://wa.me/923316644789">WhatsApp The DHA Office</a>.</p>
-        <p><strong>Gulistan-e-Jauhar:</strong> {firm.offices.karachiJohar.address}. Call <a href="tel:+923331127830">{firm.phone}</a>. Bring your Nikah Nama, identification and any existing court papers for review.</p>
+        <p><strong>DHA Phase 7:</strong> {firm.offices.karachiDha.address}. Arrange an appointment on <a href="https://wa.me/923331127835">+92 333 1127835</a> or <a href="https://wa.me/923331127835">WhatsApp The DHA Office</a>.</p>
+        <p><strong>Gulistan-e-Jauhar:</strong> {firm.offices.karachiJohar.address}. Call <a href="https://wa.me/923331127835">{firm.phone}</a>. Bring your Nikah Nama, identification and any existing court papers for review.</p>
       </div></section>}
 
       <section className="section" style={{background:'#fff'}}>

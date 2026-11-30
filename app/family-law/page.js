@@ -114,7 +114,7 @@ export default function FamilyLawPage() {
             <p className="hero-lede">Right Law Associates advises and represents clients in family law matters across Pakistan, including divorce, khula, child custody, guardianship, maintenance, dower, dowry recovery and Family Court proceedings.</p>
             <div className="hero-actions">
               <Link href="/contact/" className="button button-gold">Consult a Family Lawyer <ArrowUpRight size={17} /></Link>
-              <a className="button button-outline-light" href={`tel:${firm.phone}`}><Phone size={16} /> {firm.phone}</a>
+              <a className="button button-outline-light" href={`https://wa.me/${String(firm.phone).replace(/\D/g, "").replace(/^0/, "92")}`}><Phone size={16} /> {firm.phone}</a>
               <a className="text-link light-link" href={`https://wa.me/${firm.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a>
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function FamilyLawPage() {
           <p>This page provides general legal information and does not replace advice on the facts of an individual case. Family law outcomes depend on the law, evidence, jurisdiction and circumstances before the relevant court or authority.</p>
           <div className="hero-actions" style={{ marginTop: 30 }}>
             <Link href="/contact/" className="button button-gold">Contact Right Law Associates <ArrowUpRight size={17} /></Link>
-            <a className="button button-dark" href={`tel:${firm.phone}`}><Phone size={16} /> Call {firm.phone}</a>
+            <a className="button button-dark" href={`https://wa.me/${String(firm.phone).replace(/\D/g, "").replace(/^0/, "92")}`}><Phone size={16} /> Call {firm.phone}</a>
           </div>
         </div>
       </article>
