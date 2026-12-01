@@ -1,6 +1,8 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import SectionImage from './section-image'
 import { Footer } from './legal-site'
+import CreditBlock, { reviewerProfiles, webPageSchema } from './credit-block'
 
 const enSections = [
  ['Supporting Affidavit: What Does the Applicant Swear to?', 'A supporting affidavit is the applicant’s own statement verifying marital history, the real reason for requesting another marriage and the actual status of the existing spouse’s consent. It does not issue, prove or substitute for the Arbitration Council’s prior written permission. Rule 15 expressly calls for a signed written application and brief grounds, but does not by itself prescribe a separate affidavit as a universal requirement. Some receiving offices may request an affidavit as part of local filing practice.', 'In the affidavit, identify actual facts and dates, do not insert every conceivable reason from a template, and do not make unsupported medical or character allegations. An oath must actually be sworn or affirmed before an authorized officer where required.'],
@@ -85,7 +87,7 @@ const urSections=[
  ['اجازت کے لیے کون سی دستاویزات ساتھ رکھیں؟','شناختی کارڈ، موجودہ نکاح نامے کی تفصیل، زوجہ کا مکمل پتہ، درخواست کے وجوہات اور رضامندی سے متعلق اصل ریکارڈ مفید ہوسکتا ہے۔ اگر کوئی فریق بیرون ملک مقیم ہے تو نوٹس، نمائندگی اور پتہ سے متعلق صورتحال پہلے واضح کریں۔','ہر یونین کونسل کی فیس اور اضافی دستاویزات کا طریقہ یکساں ہونے کا دعویٰ درست نہیں۔ متعلقہ دفتر سے موجودہ ہدایات معلوم کرنا چاہیے۔'],
  ['پہلی بیوی کی رضامندی اور ثالثی کونسل کی اجازت','پہلی بیوی کی رضامندی ایک اہم متعلقہ حقیقت ہے، مگر وہ بذات خود ثالثی کونسل کی سابقہ تحریری اجازت نہیں۔ دفعہ 6 درخواست گزار سے یہ بتانے کا تقاضا کرتی ہے کہ رضامندی ملی ہے یا نہیں۔ صوبائی ترامیم اور واقعات کے مطابق قانونی مشورہ ضروری ہوسکتا ہے۔','رضامندی حاصل کرنے کے لیے دباؤ ڈالنا، غلط بیان دینا یا کسی اور کی جانب سے دستخط کرنا سنگین مسائل پیدا کرسکتا ہے۔'],
  ['ثالثی کونسل فیصلہ کیسے کرتی ہے؟','کونسل درخواست، متعلقہ فریقوں کی نمائندگی اور دوسرے حالات دیکھ کر فیصلہ کرتی ہے کہ دوسری شادی ضروری اور منصفانہ ہے یا نہیں۔ قاعدہ 14 میں کچھ مثالیں ہیں مگر کوئی ایک مثال خود بخود اجازت حاصل کرنے کا حق نہیں بناتی۔','درخواست میں کسی کے متعلق بے بنیاد طبی یا ذاتی الزام لگانے کے بجائے قابل تصدیق حقائق اور موجودہ ذمہ داریوں کی صورت واضح کرنی چاہیے۔'],
- ['اسلامی تعلیمات: سورۃ النساء آیت 3','قرآن مجید، سورۃ النساء کی آیت 3 میں عدل و انصاف کی شرط کے ساتھ ایک سے زیادہ نکاح کا ذکر موجود ہے، اور اگر انصاف نہ ہوسکنے کا خوف ہو تو ایک ہی شادی کی طرف رہنمائی کی گئی ہے۔ اسلام کے اس موضوع میں انصاف، حقوق اور ذمہ داریوں کو بنیادی اہمیت حاصل ہے۔','پاکستان کے قانون میں درکار یونین کونسل کی تحریری اجازت، اسلامی اصولوں کی عمومی بحث سے الگ ایک لازم قانونی مرحلہ ہے۔'],
+ ['اسلامی تعلیمات: سورۃ النساء آیت 3','قرآن مجید، سورۃ النساء کی آیت 3 میں عدل و انصاف کی شرط کے ساتھ ایک سے زیادہ نکاح کا ذکر موجود ہے، اور اگر انصاف نہ ہوسکنے کا خوف ہو تو ایک ہی شادی کی طرف رہنمائی کی گئی ہے۔ اسلام کے اس موضوع میں انصاف، حقوق اور ذمہ داریوں کو بنیادی اہمیت حاصل ہے۔','پاکستان کے قانون میں درکار ثالثی کونسل کی تحریری اجازت، اسلامی اصولوں کی عمومی بحث سے الگ ایک لازم قانونی مرحلہ ہے۔'],
  ['سورۃ النساء آیت 129 اور حدیثِ نبوی','سورۃ النساء آیت 129 میں انسان کی جذباتی برابری کی محدود استطاعت بیان ہونے کے ساتھ ایک بیوی کی طرف مکمل جھکاؤ کرکے دوسری کو معلق چھوڑنے سے منع کیا گیا ہے۔ سنن ابی داؤد حدیث 2133 میں دو بیویوں کے درمیان غیرمنصفانہ میلان سے متعلق تنبیہ موجود ہے۔','اسلامی تعلیمات کا مقصود بے انصافی سے بچنا اور ذمہ دارانہ طرزِ عمل اختیار کرنا ہے۔ کسی مخصوص فقہی مسئلے میں مستند دینی رہنمائی بھی لی جاسکتی ہے۔'],
  ['بغیر اجازت دوسری شادی کرنے کے قانونی نتائج','دفعہ 6(5) کے تحت اجازت کے بغیر دوسری شادی ہونے پر موجودہ بیوی یا بیویوں کے واجب الادا فوری و مؤخر حق مہر کی ادائیگی کا معاملہ پیدا ہوتا ہے اور شکایت پر سزا کی شق بھی موجود ہے۔ نکاح کی شرعی یا قانونی حیثیت، رجسٹریشن اور سزا الگ الگ سوال ہیں۔','پنجاب کی 2015 کی ترمیم میں ایک سال تک قید اور پانچ لاکھ روپے جرمانے کا ذکر ہے۔ سندھ یا دیگر علاقوں میں سزا کا تعین متعلقہ صوبے کے نافذ قانون سے کیا جائے؛ پنجاب کی رقم سب جگہ خودکار طور پر نافذ نہیں۔'],
  ['اجازت نامے اور درخواست کے فارم میں کیا فرق ہے؟','درخواست وہ کاغذ ہے جو درخواست گزار تیار کرکے چیئرمین کو دیتا ہے، جبکہ اجازت نامہ سرکاری ثالثی کونسل کے فیصلے کی تحریری دستاویز ہے۔ درخواست ہاتھ سے لکھی جاسکتی ہے، مگر اختیار کے بغیر کوئی شخص اصل اجازت نامہ جاری نہیں کرسکتا۔','سادہ نمونے میں یونین کونسل نمبر، شہر، نام، درخواست نمبر اور تاریخ کے لیے خالی جگہیں رکھی گئی ہیں۔ مہر یا کسی حقیقی افسر کے دستخط شامل نہیں۔'],
@@ -107,7 +109,7 @@ const urFAQs=[
  ['بیویوں کے درمیان ناانصافی پر کون سی حدیث ہے؟','سنن ابی داؤد حدیث 2133 میں غیرمنصفانہ میلان کے متعلق تنبیہ ہے۔'],
  ['پنجاب میں بغیر اجازت دوسری شادی کی سزا کیا ہے؟','2015 کی صوبائی ترمیم کے مطابق ایک سال تک قید اور پانچ لاکھ روپے جرمانے کی شق ہے۔'],
  ['کیا یہی سزا سندھ میں بھی ہے؟','ضروری نہیں؛ متعلقہ صوبے کا تازہ قانونی متن دیکھا جائے۔'],
- ['کیا اجازت کے بغیر نکاح خود بخود باطل ہوجاتا ہے؟','نکاح کی حیثیت اور دفعہ 6 کی خلاف ورزی کے نتائج الگ قانونی مسائل ہیں؛ مخصوص مشورہ لیں۔'],
+ ['کیا اجازت کے بغیر نکاح خود بخود باطل ہوجاتا ہے؟','دفعہ 6 ایسے نکاح کو خود بخود باطل قرار نہیں دیتی۔ دفعہ 6(1) کے تحت اجازت کے بغیر ہونے والا نکاح اس آرڈیننس کے تحت رجسٹر نہیں ہوتا، اور دفعہ 6(5) کے تحت حق مہر کی فوری ادائیگی اور شکایت پر سزا کے نتائج ہیں۔ اپنے معاملے کے لیے مخصوص مشورہ لیں۔'],
  ['کیا واجب الادا حق مہر فوری ادا کرنا پڑ سکتا ہے؟','دفعہ 6(5)(a) میں بلا اجازت دوسری شادی پر واجب الادا فوری اور مؤخر حق مہر کی ادائیگی درج ہے۔'],
  ['کیا اجازت کے فارم پر مہر ہونا ضروری ہے؟','حقیقی سرکاری اجازت کی تصدیق متعلقہ دفتر کے ریکارڈ سے کریں؛ ویب سائٹ کے نمونے میں مہر نہیں ہوگی۔'],
  ['بیرون ملک مقیم درخواست گزار کیا کرے؟','بیوی کی رہائش، یونین کونسل کے اختیار، نوٹس اور نمائندگی کی تفصیل پہلے تصدیق کریں۔']
@@ -120,6 +122,7 @@ const sources=[
  {title:'Qur’an — An-Nisa 4:129',url:null},
  {title:'Sunan Abi Dawud — Hadith 2133',url:null}
 ]
+const UPDATED='2026-12-01'
 const faqSchema = (faqs) => ({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))})
 const styles={section:{padding:'38px 0',background:'#ffffff'},container:{maxWidth:960,margin:'0 auto',padding:'0 22px'},h1:{fontSize:'clamp(32px,4.5vw,52px)',color:'#173b35',lineHeight:1.18,margin:'0 0 24px'},h2:{color:'#173b35',fontSize:'clamp(23px,3vw,30px)',lineHeight:1.28,margin:'32px 0 12px'},h3:{color:'#173b35',fontSize:21,margin:'23px 0 8px'},p:{fontSize:17,lineHeight:1.86,color:'#374640',margin:'0 0 15px'},button:{display:'inline-block',background:'#173b35',color:'white',padding:'12px 16px',borderRadius:5,textDecoration:'none',fontWeight:700},notice:{background:'#f7f3eb',borderLeft:'5px solid #c39b5a',padding:18,color:'#324942',margin:'26px 0'}}
 function A({href,children}){return <a href={href} target="_blank" rel="noopener noreferrer" style={{color:'#17604b',textDecoration:'underline'}}>{children}</a>}
@@ -145,6 +148,7 @@ export default function SecondMarriageArticle({language='en'}){
     </div>
    </section>
    <article style={styles.section}><div style={styles.container}>
+    {isUr&&<figure style={{margin:'0 0 22px'}}><Image src="/images/second-marriage-permission-urdu-lead.webp" width={1200} height={800} loading="lazy" sizes="(max-width: 960px) 100vw, 916px" alt="یونین کونسل کے دفتر میں ایک شخص اہلکار سے دوسری شادی کی اجازت کی درخواست پر بات کر رہا ہے (علامتی تصویر)" style={{width:'100%',height:'auto',borderRadius:6}}/></figure>}
     <aside style={styles.notice}><strong>{isUr?'قانونی انتباہ:':'Legal distinction:'}</strong> {isUr?'یہ نمونہ کسی یونین کونسل کا جاری کردہ اجازت نامہ نہیں۔ اصل اجازت متعلقہ ثالثی کونسل سے قانون کے مطابق حاصل کی جائے۔':'A downloadable specimen is not permission to remarry. Actual prior written authorization can only come from the competent Arbitration Council.'}</aside>
     {sections.map(([head,p1,p2],i)=><section key={head} id={'section-'+(i+1)}><h2 style={styles.h2}>{head}</h2><p style={styles.p}>{p1}</p><p style={styles.p}>{p2}</p>{!isUr&&[1,3,5].includes(i)&&<SectionImage slug="second-marriage-permission-in-pakistan" index={[1,3,5].indexOf(i)}/>}</section>)}
     <section id="free-forms">
@@ -152,17 +156,19 @@ export default function SecondMarriageArticle({language='en'}){
       <p style={styles.p}>{isUr?'دو الگ سادہ دستاویزات دستیاب ہیں، ایک درخواست اور ایک اجازت نامے کا نمونہ۔ نمبر، نام، شہر، تاریخ اور فیصلے کے خانے خالی ہیں، اور سرکاری مہر یا افسر کے دستخط موجود نہیں۔ نیچے دیے گئے براہ راست PDF لنکس سے اصل فائل کھولیں یا محفوظ کریں۔':'Open the specimen and the application separately. Both have blank Council, name, city and date fields, without a government seal or a real signature. Use the direct PDF links below to open or save the original sample files.'}</p>
       <div style={{display:'flex',gap:14,flexWrap:'wrap',margin:'16px 0 25px'}}>
        <A href="https://rightlaw.com.pk/wp-content/uploads/2026/10/Second_Marriage_Permission_Specimen_Urdu.pdf">{isUr?'اجازت نامہ — نمونہ':'Permission Certificate Specimen (Urdu)'}</A>
-       {isUr?'درخواست کا نمونہ':'Application Form Specimen (Urdu)'}
-       {isUr?'حلف نامہ — تائیدی نمونہ':'Supporting Affidavit (Urdu)'}
-       {isUr?'English Supporting Affidavit':'Supporting Affidavit (English)'}
+       <A href="/downloads/second-marriage-application-sample-urdu.html">{isUr?'درخواست کا نمونہ':'Application Form Specimen (Urdu)'}</A>
+       <A href="/downloads/second-marriage-supporting-affidavit-sample-urdu.html">{isUr?'حلف نامہ — تائیدی نمونہ':'Supporting Affidavit (Urdu)'}</A>
+       <A href="/downloads/second-marriage-supporting-affidavit-sample-english.html">{isUr?'English Supporting Affidavit':'Supporting Affidavit (English)'}</A>
       </div>
       <p style={{...styles.p,fontSize:14}}>{isUr?'ہر فارم پر SAMPLE — نمونہ لکھا ہے؛ اسے سرکاری دستاویز کے طور پر پیش نہ کریں۔':'Each printable form states SAMPLE — NOT AN OFFICIAL PERMISSION and must not be presented as an issued government certificate.'}</p>
     </section>
     <section><h2 style={styles.h2}>{isUr?'عام سوالات اور جوابات':'Frequently Asked Questions'}</h2>{faqs.map(([q,a])=><section key={q}><h3 style={styles.h3}>{q}</h3><p style={styles.p}>{a}</p></section>)}</section>
     <section id="legal-sources"><h2 style={styles.h2}>{isUr?'اصل قانونی و شرعی حوالہ جات':'Primary Legal and Religious Sources'}</h2><ul style={{paddingInlineStart:22,lineHeight:2}}>{sources.map(s=><li key={s.title}>{s.url ? <A href={s.url}>{s.title}</A> : s.title}</li>)}</ul><p style={{...styles.p,fontSize:14}}>{isUr?'قانونی ماخذ کی جانچ: 22 اکتوبر 2026؛ صوبائی ترامیم اور مقامی قواعد کی تصدیق ضروری ہے۔':'Source review: 22 October 2026. Recheck provincial amendments and current local filing rules before acting.'}</p></section>
     <p style={styles.p}><Link href={other} style={{fontWeight:700,color:'#17604b'}}>{linkText} →</Link></p>
+    <div lang="en" dir="ltr" style={{textAlign:'left'}}><CreditBlock reviewer={reviewerProfiles.mohsin} updated={UPDATED} note={isUr?'یہ عمومی قانونی معلومات ہیں؛ اپنے معاملے کے لیے دستاویزات کے ساتھ مشورہ کریں۔':'General legal information; take advice on your own documents before acting.'}/></div>
     </div></article>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema(faqs))}}/>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org',...webPageSchema({url:`https://rightlaw.pk${isUr?urUrl:enUrl}`,name:title,description:lead,reviewer:reviewerProfiles.mohsin,updated:UPDATED})})}}/>
   </main>
   <Footer/>
  </>
