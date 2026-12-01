@@ -218,7 +218,7 @@ export default function DnaRoutePage({ page, slug }) {
               {/karachi|hyderabad/i.test(String(slug || '')) && <p><strong>Karachi:</strong> Shankar Lal Kataria for family and matrimonial matters; Mohsin Ali Mirani for connected civil and family litigation; Zaheer Ahmed Qazi for Right Law family-law coordination; and Sobia Mohsin for family, matrimonial and documentation matters.</p>}
               <p><strong>Islamabad And Rawalpindi:</strong> Kashif Mumtaz, Advocate High Court, for local family-law representation and coordination.</p>
               <p><strong>Lahore:</strong> Junaid Kahloon, Advocate High Court, for local family-law matters.</p>
-              <p><strong>Senior And Appellate Matters:</strong> Akhtar Rizvi, Advocate Supreme Court, is referenced only where senior or appellate involvement is genuinely relevant. Fayyaz Khan, Advocate Supreme Court, may be relevant for higher or appellate matters in Lahore, Islamabad and Multan.</p>
+              <p><strong>Senior And Appellate Matters:</strong> Akhtar Rizvi, Advocate Supreme Court, is referenced only where senior or appellate involvement is genuinely relevant. Fiaz Ahmed Khan Khakh, Advocate Supreme Court, may be relevant for higher or appellate matters in Lahore, Islamabad and Multan.</p>
               <p>Verified portraits are displayed only where an authorised site asset clearly identifies the correct lawyer. Otherwise, the profile remains text-only.</p>
             </section>}
 

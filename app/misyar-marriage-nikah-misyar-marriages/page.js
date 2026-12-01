@@ -1,7 +1,7 @@
 import MisyarServicePage from '../../components/misyar-service-page'
 import { misyarPage as page } from '../../lib/misyar-page'
 export const metadata = {
- title: { absolute: "Misyar Marriage in Pakistan | Nikah & Registration Only, Not a Rishta Service" },
+ title: { absolute: "Misyar Marriage in Pakistan – نکاح مسیار | Nikah Only, No Rishta" },
  description: page.description,
  alternates: { canonical: `https://rightlaw.pk/${page.slug}/` },
  openGraph: { title: page.title, description: page.description, url: `https://rightlaw.pk/${page.slug}/`, type: 'article' },
