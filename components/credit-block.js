@@ -1,8 +1,8 @@
 // SEO DNA 3.0 credit block: Reviewed by · Published by · Last updated.
 // Reviewers follow NetWork-Picture data/RULES.md (owner order 30 Nov 2026).
 export const reviewerProfiles = {
-  mohsin: { name: 'Mohsin Ali Shah', designation: 'Consulting Lawyer; Chairman, Qanoon Group', url: 'https://lawzana.com/lawyer/right-law-associates/karachi/m-mohsin-ali-shah-26902' },
-  kataria: { name: 'Shankar Lal Kataria', designation: 'Advocate High Court' },
+  mohsin: { name: 'Mohsin Ali Shah', designation: 'Consulting Lawyer; Chairman, Qanoon Group', url: 'https://caselaw.shc.gov.pk/caselaw/view-file/MjYxNzk2Y2Ztcy1kYzgz' },
+  kataria: { name: 'Shankar Lal Kataria', designation: 'Advocate High Court', url: 'https://advocates.sindhbarcouncil.org/verification/enrollments_list.php?q=(pre_reg_no~equals~10017)(adv_name~contains~Shankar%20Lal)&page=undefined' },
 }
 
 export function reviewerSchema(reviewer) {

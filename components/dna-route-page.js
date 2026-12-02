@@ -54,10 +54,6 @@ const specialResources = {
     ['Pakistan Code — Federal Laws', 'https://pakistancode.gov.pk/'],
     ['Qanoon House — Family Law Resources', 'https://qanoonhouse.com/'],
   ],
-  'legal-guardianship-laws-of-pakistan': [
-    ['Pakistan Code — Federal Laws', 'https://pakistancode.gov.pk/'],
-    ['Qanoon House — Family Law Resources', 'https://qanoonhouse.com/'],
-  ],
   'maintenance-in-pakistan': [
     ['Pakistan Code — Federal Laws', 'https://pakistancode.gov.pk/'],
     ['Qanoon House — Family Law Resources', 'https://qanoonhouse.com/'],
@@ -128,13 +124,15 @@ export default function DnaRoutePage({ page, slug }) {
   const isRoutineMatrimonial = isRoutineMatrimonialSlug(page)
   const isFamilyLaw = page.category === 'Family Law'
   const isKarachiOnly = karachiOnlySlugs.has(slug)
+  // Karachi-only lawyers (RULES.md, owner 30 Nov 2026) appear only on Karachi/Hyderabad pages, never on multi-city pages that include Islamabad, Rawalpindi or Punjab
+  const isKarachiSlug = /karachi|hyderabad/i.test(String(slug || '')) && !/islamabad|rawalpindi|lahore|faisalabad|multan|peshawar/i.test(String(slug || ''))
   const officeSummary = isKarachiOnly
-    ? 'Karachi offices: DHA Phase 7 and Gulistan-e-Jauhar. Call the central office number for an initial case assessment and document review.'
-    : 'Head Office: G-9 Markaz, Islamabad. Karachi branches: DHA Phase 7 and Gulistan-e-Jauhar. Lahore branch: Chauburji. Call the central office number for an initial case assessment and document review.'
+    ? 'Karachi offices: DHA Phase 7 and Gulistan-e-Jauhar. WhatsApp the central office number for an initial case assessment and document review.'
+    : 'Head Office: G-9 Markaz, Islamabad. Karachi branches: DHA Phase 7 and Gulistan-e-Jauhar. Lahore branch: Chauburji (visits by appointment only). WhatsApp the central office number for an initial case assessment and document review.'
   const context = contextByCategory[page.category] || 'The correct legal route depends on the facts, jurisdiction, documents and relief required. A structured review should take place before filing, registration or settlement.'
   const related = page.related || relatedByCategory[page.category] || []
   const resources = specialResources[slug] || []
-  const reviewer = (/karachi|hyderabad/i.test(String(slug || '')) ? reviewers[page.category] : null) || 'Mohsin Ali Shah, Consulting Lawyer; Chairman, Qanoon Group'
+  const reviewer = (isKarachiSlug ? reviewers[page.category] : null) || 'Mohsin Ali Shah, Consulting Lawyer; Chairman, Qanoon Group'
   const faqs = dissolution?.faqs || page.faqs || buildFaqs(page)
   // SEO DNA 3.0 refined pages opt in with page.reviewer + page.updated (credit block, schema, no generic template blocks)
   const reviewerProfile = page.reviewer ? reviewerProfiles[page.reviewer] : null
@@ -147,9 +145,9 @@ export default function DnaRoutePage({ page, slug }) {
         ? [
             {'@type':'LegalService','@id':`https://rightlaw.pk/${slug}/#legalservice`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,areaServed:'Pakistan',provider:{'@id':'https://rightlaw.pk/#organization'}},
             {'@type':'WebPage','@id':`https://rightlaw.pk/${slug}/#webpage`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,isPartOf:{'@id':'https://rightlaw.pk/#organization'},about:{'@id':`https://rightlaw.pk/${slug}/#legalservice`},...(refined?{dateModified:page.updated,reviewedBy:reviewerSchema(reviewerProfile)}:{})},
-            {'@type':'LocalBusiness','@id':'https://rightlaw.pk/#localbusiness',name:firm.name,url:'https://rightlaw.pk/',telephone:firm.phone,areaServed:['Karachi','Islamabad','Rawalpindi','Lahore','Pakistan']}
+            ...(refined ? [] : [{'@type':'LocalBusiness','@id':'https://rightlaw.pk/#localbusiness',name:firm.name,url:'https://rightlaw.pk/',telephone:firm.phone,areaServed:['Karachi','Islamabad','Rawalpindi','Lahore','Pakistan']}])
           ]
-        : [{'@type':'WebPage','@id':`https://rightlaw.pk/${slug}/#webpage`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,isPartOf:{'@id':'https://rightlaw.pk/#organization'}}]),
+        : [{'@type':'WebPage','@id':`https://rightlaw.pk/${slug}/#webpage`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,isPartOf:{'@id':'https://rightlaw.pk/#organization'},...(refined?{dateModified:page.updated,reviewedBy:reviewerSchema(reviewerProfile)}:{})}]),
       {'@type':'ImageObject','@id':`https://rightlaw.pk/${slug}/#primaryimage`,contentUrl:`https://rightlaw.pk${dissolution ? '/images/dissolution-of-marriage-services.svg' : guideImage}`,name:`${page.title} — Right Law Associates`,caption:`${page.title} Legal Guidance And Document Review`,representativeOfPage:true},
       {'@type':'FAQPage',mainEntity:faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))},
       {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://rightlaw.pk/'},{'@type':'ListItem',position:2,name:page.title,item:`https://rightlaw.pk/${slug}/`}]},
@@ -188,7 +186,7 @@ export default function DnaRoutePage({ page, slug }) {
           {isServicePage && <h3 style={{color:'#fff',marginTop:20}}>More Than Four Decades Of Legal Experience</h3>}
           {isServicePage && <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}><strong>More Than Four Decades Of Experience.</strong> Consulting Lawyer Mohsin Ali Shah, Chairman of Qanoon Group, has practised since 1985, bringing 40+ years of legal experience to our team.</p>}
           <h3 style={{color:'#fff',marginTop:20}}>Offices And Consultation</h3>
-          <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}>{officeSummary} Call <a style={{color:'#fff',fontWeight:700}} href="https://wa.me/923331127835">{firm.phone}</a>.</p>
+          <p style={{maxWidth:820,lineHeight:1.75,color:'#fff',fontSize:16}}>{officeSummary} WhatsApp <a style={{color:'#fff',fontWeight:700}} href="https://wa.me/923331127835">{firm.phone}</a>.</p>
           <div style={{display:'flex',gap:12,flexWrap:'wrap',marginTop:28}}><Link href="/contact/" className="button button-gold">Consult A Lawyer</Link><a href="https://wa.me/923331127835" className="button button-outline-light">WhatsApp +92 333 1127835</a></div>
         </div>
       </section>
@@ -215,10 +213,10 @@ export default function DnaRoutePage({ page, slug }) {
             {isServicePage && isFamilyLaw && <section style={{margin:'28px 0',padding:'24px 26px',background:'#eef4f1',borderLeft:'3px solid #173b35'}}>
               <h2>Family Law Team By Region</h2>
               <h3>Relevant Lawyers Without Guessed Portraits</h3>
-              {/karachi|hyderabad/i.test(String(slug || '')) && <p><strong>Karachi:</strong> Shankar Lal Kataria for family and matrimonial matters; Mohsin Ali Mirani for connected civil and family litigation; Zaheer Ahmed Qazi for Right Law family-law coordination; and Sobia Mohsin for family, matrimonial and documentation matters.</p>}
+              {isKarachiSlug && <p><strong>Karachi:</strong> Shankar Lal Kataria for family and matrimonial matters; Mohsin Ali Mirani for connected civil and family litigation; Zaheer Ahmed Qazi for Right Law family-law coordination; and Sobia Mohsin for family, matrimonial and documentation matters.</p>}
               <p><strong>Islamabad And Rawalpindi:</strong> Kashif Mumtaz, Advocate High Court, for local family-law representation and coordination.</p>
               <p><strong>Lahore:</strong> Junaid Kahloon, Advocate High Court, for local family-law matters.</p>
-              <p><strong>Senior And Appellate Matters:</strong> Akhtar Rizvi, Advocate Supreme Court, is referenced only where senior or appellate involvement is genuinely relevant. Fiaz Ahmed Khan Khakh, Advocate Supreme Court, may be relevant for higher or appellate matters in Lahore, Islamabad and Multan.</p>
+              <p><strong>Senior And Appellate Matters:</strong> {isKarachiSlug ? 'Akhtar Rizvi, Advocate Supreme Court, is referenced only where senior or appellate involvement is genuinely relevant in Karachi. ' : ''}Fiaz Ahmed Khan Khakh, Advocate Supreme Court, may be relevant for higher or appellate matters in Lahore, Islamabad and Multan.</p>
               <p>Verified portraits are displayed only where an authorised site asset clearly identifies the correct lawyer. Otherwise, the profile remains text-only.</p>
             </section>}
 
@@ -229,9 +227,9 @@ export default function DnaRoutePage({ page, slug }) {
               <p>Where a verified portrait is not available in the authorised site assets, the lawyer profile remains text-only rather than using a guessed or mismatched image.</p>
             </section>}
 
-            {isServicePage && isRoutineMatrimonial && <section style={{margin:'28px 0',padding:'24px 26px',background:'#eef4f1',borderLeft:'3px solid #173b35'}}><h2>Marriage Service Legal Team</h2><h3>Local Lawyer Assignment Without Guessed Portraits</h3><p>Right Law Associates assigns marriage-service work through the relevant local team. Karachi assignments include Shankar Lal Kataria, Mohsin Ali Mirani, Zaheer Ahmed Qazi and Sobia Mohsin; Islamabad and Rawalpindi matters are assigned through Kashif Mumtaz, Advocate High Court; Lahore matters are assigned through Junaid Kahloon. Lawyer portraits are displayed only when a genuine identified image is available in the approved site assets.</p></section>}
+            {isServicePage && isRoutineMatrimonial && <section style={{margin:'28px 0',padding:'24px 26px',background:'#eef4f1',borderLeft:'3px solid #173b35'}}><h2>Marriage Service Legal Team</h2><h3>Local Lawyer Assignment Without Guessed Portraits</h3><p>Right Law Associates assigns marriage-service work through the relevant local team. {isKarachiSlug ? 'Karachi assignments include Shankar Lal Kataria, Mohsin Ali Mirani, Zaheer Ahmed Qazi and Sobia Mohsin; ' : 'Karachi assignments go through our Karachi family-law team; '}Islamabad and Rawalpindi matters are assigned through Kashif Mumtaz, Advocate High Court; Lahore matters are assigned through Junaid Kahloon. Lawyer portraits are displayed only when a genuine identified image is available in the approved site assets.</p></section>}
 
-            {(dissolution?.sections || mainServiceSections[slug] || []).map(([title, subtitle, copy, table]) => <section key={title}><h2>{title}</h2>{subtitle && <h3>{subtitle}</h3>}<p>{copy}</p>{table && <div role="region" aria-label={table.caption} tabIndex={0} style={{overflowX:'auto'}}><table style={{width:'100%',minWidth:520,borderCollapse:'collapse',margin:'18px 0 30px'}}><caption style={{textAlign:'left',fontWeight:700,paddingBottom:12}}>{table.caption}</caption><thead><tr>{table.headings.map(h=><th key={h} scope="col" style={head}>{h}</th>)}</tr></thead><tbody>{table.rows.map(row=><tr key={row[0]}>{row.map((c,i)=>i===0?<th key={c} scope="row" style={head}>{c}</th>:<td key={c} style={cell}>{c}</td>)}</tr>)}</tbody></table></div>}</section>)}
+            {(dissolution?.sections || mainServiceSections[slug] || []).map(([title, subtitle, copy, table]) => <section key={title}><h2>{title}</h2>{subtitle && <h3>{subtitle}</h3>}{Array.isArray(copy) ? copy.map(para => <p key={para.slice(0, 40)}>{para}</p>) : <p>{copy}</p>}{table && <div role="region" aria-label={table.caption} tabIndex={0} style={{overflowX:'auto'}}><table style={{width:'100%',minWidth:520,borderCollapse:'collapse',margin:'18px 0 30px'}}><caption style={{textAlign:'left',fontWeight:700,paddingBottom:12}}>{table.caption}</caption><thead><tr>{table.headings.map(h=><th key={h} scope="col" style={head}>{h}</th>)}</tr></thead><tbody>{table.rows.map(row=><tr key={row[0]}>{row.map((c,i)=>i===0?<th key={c} scope="row" style={head}>{c}</th>:<td key={c} style={cell}>{c}</td>)}</tr>)}</tbody></table></div>}</section>)}
 
             {refined && <SectionImage slug={slug} index={0} />}
 
