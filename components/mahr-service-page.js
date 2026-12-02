@@ -3,7 +3,7 @@ import SectionImage from './section-image'
 import Link from 'next/link'
 import { Footer } from './legal-site'
 import KarachiShortCta from './karachi-short-cta'
-import { firm } from '../lib/legal-data'
+import { firm, firmSecpSchema } from '../lib/legal-data'
 import { mahrPage as page } from '../lib/mahr-page'
 
 const url = `https://rightlaw.pk/${page.slug}/`
@@ -31,7 +31,7 @@ export default function MahrServicePage() {
     {'@type':'ImageObject','@id':`${url}#service-image`,contentUrl:'https://rightlaw.pk/images/mahr-document-review.webp',name:'Mahr Contract Review And Dower Advice',caption:'Mahr Contract Review, Payment And Dower Recovery Advice',description:'Mahr legal advice illustration showing a dower contract folder and gold bracelet for payment and recovery review.',representativeOfPage:true},
     ...lawyers.map(l=>({'@type':'ImageObject',contentUrl:l.image.startsWith('https://')?l.image:`https://rightlaw.pk${l.image}`,name:`${l.name} — ${l.designation}`,caption:`${l.name}, ${l.designation}`,description:l.copy})),
     {'@type':'LegalService','@id':`${url}#service`,name:'Mahr Contract Review And Dower Recovery Advice',url,serviceType:'Mahr contract review, payment advice, dower recovery and settlement assistance',areaServed:'Pakistan',provider:{'@id':'https://rightlaw.pk/#organization'}},
-    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,url:'https://rightlaw.pk/',telephone:firm.phone},
+    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,...firmSecpSchema,url:'https://rightlaw.pk/',telephone:firm.phone},
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#dha-office',name:'Right Law Associates — DHA Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+923331127835',address:{'@type':'PostalAddress',streetAddress:firm.dhaBranchAddress,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#jauhar-office',name:'Right Law Associates — Jauhar Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+92-333-1127835',address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiJohar.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},
     {'@type':'FAQPage',mainEntity:page.faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))},

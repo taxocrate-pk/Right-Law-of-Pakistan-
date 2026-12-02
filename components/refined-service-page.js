@@ -3,7 +3,7 @@ import SectionImage from './section-image'
 import Link from 'next/link'
 import { Footer } from './legal-site'
 import KarachiShortCta from './karachi-short-cta'
-import { firm } from '../lib/legal-data'
+import { firm, firmSecpSchema } from '../lib/legal-data'
 import CreditBlock, { webPageSchema } from './credit-block'
 
 export const serviceOffices = {
@@ -30,7 +30,7 @@ export default function RefinedServicePage({ page }) {
   const lawyers = page.lawyers ? [...page.lawyers] : (karachiPage ? [...counsel] : [fiaz, ...counsel.filter(l=>l.name!=='S. M. Akhtar Rizvi')])
   if (page.sobia && !page.lawyers && karachiPage) lawyers.push({name:'Sobia Mohsin',designation:'Advocate And Director Legal',image:'https://lawzana.com/storage/branches/9201/associates/26903/16746838381248.jpg',copy:'Family and corporate taxation lawyer associated with Right Law Associates. Consultation and local representation arrangements are confirmed individually.',href:'https://lawzana.com/lawyer/right-law-associates/karachi/sobia-mohsin-26903',label:'Professional Profile'})
   const schema = {'@context':'https://schema.org','@graph':[
-    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,url:'https://rightlaw.pk/',telephone:firm.phone},
+    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,...firmSecpSchema,url:'https://rightlaw.pk/',telephone:firm.phone},
     ...(page.informative ? [{'@type':'Article','@id':`${url}#article`,headline:page.title,url,description:page.description,publisher:{'@id':'https://rightlaw.pk/#organization'},image:`https://rightlaw.pk${page.image}`}]:[{'@type':'LegalService','@id':`${url}#service`,name:page.title,url,serviceType:page.offer,areaServed:page.cities,provider:{'@id':'https://rightlaw.pk/#organization'}}]),
     ...(!page.informative ? offices : []).map(o=>({'@type':['LegalService','LocalBusiness'],'@id':`https://rightlaw.pk/#${o.city.toLowerCase()}-${o.name.toLowerCase().replaceAll(' ','-')}`,name:`Right Law Associates — ${o.name}`,url:'https://rightlaw.pk/contact',telephone:`+${o.compact}`,address:{'@type':'PostalAddress',streetAddress:o.address,addressLocality:o.city,addressRegion:o.region,addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}})),
     {'@type':'ImageObject','@id':`${url}#service-image`,contentUrl:`https://rightlaw.pk${page.image}`,name:page.imageTitle,caption:page.caption,description:page.imageDescription,representativeOfPage:true},

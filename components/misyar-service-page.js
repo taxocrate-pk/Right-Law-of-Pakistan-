@@ -3,7 +3,7 @@ import SectionImage from './section-image'
 import Link from 'next/link'
 import { Footer } from './legal-site'
 import KarachiShortCta from './karachi-short-cta'
-import { firm } from '../lib/legal-data'
+import { firm, firmSecpSchema } from '../lib/legal-data'
 import { misyarPage as page } from '../lib/misyar-page'
 import CreditBlock, { reviewerProfiles, webPageSchema } from './credit-block'
 const UPDATED = '2026-12-01'
@@ -33,7 +33,7 @@ export default function MisyarServicePage() {
     {'@type':'ImageObject','@id':`${url}#service-image`,contentUrl:'https://rightlaw.pk/images/misyar-document-review.webp',name:'Misyar Marriage Nikah And Documentation Assistance',caption:'Misyar Marriage Nikah, Registration And Documentation Assistance',description:'Misyar marriage Nikah and document assistance illustrated through a consultation desk, contract and separate visitor chairs.',representativeOfPage:true},
     ...lawyers.map(l=>({'@type':'ImageObject',contentUrl:l.image.startsWith('https://')?l.image:`https://rightlaw.pk${l.image}`,name:`${l.name} — ${l.designation}`,caption:`${l.name}, ${l.designation}`,description:l.copy})),
     {'@type':'LegalService','@id':`${url}#service`,name:'Misyar Marriage Nikah And Documentation Services',url,serviceType:'Misyar marriage Nikah arrangements, Nikah Nama preparation, registration and marriage documentation assistance',areaServed:'Pakistan',provider:{'@id':'https://rightlaw.pk/#organization'}},
-    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,url:'https://rightlaw.pk/',telephone:firm.phone},
+    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,...firmSecpSchema,url:'https://rightlaw.pk/',telephone:firm.phone},
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#dha-office',name:'Right Law Associates — DHA Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+923331127835',address:{'@type':'PostalAddress',streetAddress:firm.dhaBranchAddress,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#jauhar-office',name:'Right Law Associates — Jauhar Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+92-333-1127835',address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiJohar.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},
     {'@type':'FAQPage',mainEntity:page.faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))},

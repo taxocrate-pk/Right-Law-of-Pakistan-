@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Footer } from './legal-site'
 import KarachiShortCta from './karachi-short-cta'
-import { firm } from '../lib/legal-data'
+import { firm, firmSecpSchema } from '../lib/legal-data'
 import { deathCertificatePage as page } from '../lib/death-certificate-page'
 import CreditBlock, { reviewerProfiles, webPageSchema } from './credit-block'
 
@@ -35,7 +35,7 @@ export default function DeathCertificateServicePage() {
     {'@type':'ImageObject','@id':`${url}#service-image`,contentUrl:'https://rightlaw.pk/images/death-certificate-document-review.webp',name:'NADRA Death Certificate Document Review',caption:'Death Certificate Document Review And Legal Assistance',description:'Death certificate registration, verification and correction assistance with Right Law Associates in Karachi.',representativeOfPage:true},
     ...lawyers.map(l=>({'@type':'ImageObject',contentUrl:l.image.startsWith('https://')?l.image:`https://rightlaw.pk${l.image}`,name:`${l.name} — ${l.designation}`,caption:`${l.name}, ${l.designation}`,description:l.copy})),
     {'@type':'LegalService','@id':`${url}#service`,name:'Death Certificate Legal And Documentation Assistance',url,serviceType:'Death certificate registration, verification, correction and duplicate assistance',areaServed:'Pakistan',provider:{'@id':'https://rightlaw.pk/#organization'}},
-    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,url:'https://rightlaw.pk/',telephone:firm.phone},
+    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,...firmSecpSchema,url:'https://rightlaw.pk/',telephone:firm.phone},
     webPageSchema({url,name:'NADRA Death Certificate Online Check And Verification',description:page.description,reviewer,updated}),
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#dha-office',name:'Right Law Associates — DHA Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+923331127835',address:{'@type':'PostalAddress',streetAddress:firm.dhaBranchAddress,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#jauhar-office',name:'Right Law Associates — Jauhar Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+92-333-1127835',address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiJohar.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},

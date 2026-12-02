@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Footer } from './legal-site'
 import KarachiShortCta from './karachi-short-cta'
-import { firm } from '../lib/legal-data'
+import { firm, firmSecpSchema } from '../lib/legal-data'
 import { sobiaFamilyLawyerPage as page } from '../lib/sobia-family-lawyer-page'
 import CreditBlock, { webPageSchema } from './credit-block'
 const UPDATED = '2026-12-01'
@@ -33,7 +33,7 @@ export default function SobiaFamilyLawyerServicePage() {
     {'@type':'ImageObject','@id':`${url}#service-image`,contentUrl:'https://rightlaw.pk/images/sobia-family-lawyer-document-review.webp',name:'Sobia Mohsin Family Lawyer Consultation',caption:'Family Lawyer Consultation With Advocate Sobia Mohsin In Karachi',description:'Family lawyer consultation illustration for divorce, khula, custody and maintenance advice in Karachi.',representativeOfPage:true},
     ...lawyers.map(l=>({'@type':'ImageObject',contentUrl:l.image.startsWith('https://')?l.image:`https://rightlaw.pk${l.image}`,name:`${l.name} — ${l.designation}`,caption:`${l.name}, ${l.designation}`,description:l.copy})),
     {'@type':'LegalService','@id':`${url}#service`,name:'Family Lawyer Sobia Mohsin Consultation And Representation',url,serviceType:'Family lawyer consultation, khula, divorce, custody, maintenance and dower representation',areaServed:'Pakistan',provider:{'@id':'https://rightlaw.pk/#organization'}},
-    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,url:'https://rightlaw.pk/',telephone:firm.phone},
+    {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,...firmSecpSchema,url:'https://rightlaw.pk/',telephone:firm.phone},
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#dha-office',name:'Right Law Associates — DHA Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+923331127835',address:{'@type':'PostalAddress',streetAddress:firm.dhaBranchAddress,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},
     {'@type':['LegalService','LocalBusiness'],'@id':'https://rightlaw.pk/#jauhar-office',name:'Right Law Associates — Jauhar Karachi Office',url:'https://rightlaw.pk/contact',telephone:'+92-333-1127835',address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiJohar.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}},
     {'@type':'FAQPage',mainEntity:page.faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))},

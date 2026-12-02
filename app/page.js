@@ -1,5 +1,5 @@
 import LegalSite from '../components/legal-site'
-import { faqs } from '../lib/legal-data'
+import { faqs, firmSecpSchema } from '../lib/legal-data'
 import { reviewerProfiles, webPageSchema } from '../components/credit-block'
 
 export const metadata = {
@@ -23,6 +23,7 @@ export default function Page() {
         '@type': 'Organization',
         '@id': 'https://rightlaw.pk/#organization',
         name: 'Right Law Associates (Pvt) Limited',
+        ...firmSecpSchema,
         alternateName: 'RightLaw.pk',
         url: 'https://rightlaw.pk/',
         telephone: '+92 333 1127835',

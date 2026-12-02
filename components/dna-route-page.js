@@ -3,7 +3,7 @@ import SectionImage from './section-image'
 import Link from 'next/link'
 import { Footer } from './legal-site'
 import KarachiShortCta from './karachi-short-cta'
-import { firm } from '../lib/legal-data'
+import { firm, firmSecpSchema } from '../lib/legal-data'
 import { mainServiceSections } from '../lib/main-service-sections'
 import { dissolutionPage } from '../lib/dissolution-page'
 import CreditBlock, { reviewerProfiles, reviewerSchema } from './credit-block'
@@ -140,7 +140,7 @@ export default function DnaRoutePage({ page, slug }) {
   const schema = {
     '@context':'https://schema.org',
     '@graph':[
-      {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,url:'https://rightlaw.pk/',telephone:firm.phone},
+      {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,...firmSecpSchema,url:'https://rightlaw.pk/',telephone:firm.phone},
       ...(isServicePage
         ? [
             {'@type':'LegalService','@id':`https://rightlaw.pk/${slug}/#legalservice`,name:page.title,url:`https://rightlaw.pk/${slug}/`,description:page.description,areaServed:'Pakistan',provider:{'@id':'https://rightlaw.pk/#organization'}},
@@ -209,6 +209,7 @@ export default function DnaRoutePage({ page, slug }) {
             <p>{context}</p>
             <h3>Case Assessment And Legal Instructions</h3>
             <p>{page.description} Right Law Associates begins by identifying the applicable law, jurisdiction, documents and practical objective. Advice should be based on the actual record rather than a general assumption about similar matters.</p>
+            {slug === 'about-us' && <p>Right Law Associates (Private) Limited is registered with the Securities and Exchange Commission of Pakistan under <a href="https://eservices.secp.gov.pk/eServices/NameSearch.jsp" target="_blank" rel="noopener noreferrer">SECP CUIN 0190567</a>.</p>}
 
             {isServicePage && isFamilyLaw && <section style={{margin:'28px 0',padding:'24px 26px',background:'#eef4f1',borderLeft:'3px solid #173b35'}}>
               <h2>Family Law Team By Region</h2>

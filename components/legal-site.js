@@ -79,6 +79,7 @@ export function Footer() {
     <div className="container footer-office-strip"><strong>Offices:</strong>{offices.map(([city,address])=><span key={city}><b>{city}:</b> {address}</span>)}</div>
     <div className="footer-bottom"><div className="container footer-bottom-inner">
       <span>© 2021 Right Law Associates (Pvt) Limited. All Rights Reserved.</span>
+      <span>Right Law Associates (Private) Limited · SECP CUIN 0190567</span>
       <span className="footer-credits">Website: <a href="https://digitocrate.com/" target="_blank" rel="noopener noreferrer">Digitocrate</a> · SEO: <a href="https://googlepeak.com/" target="_blank" rel="noopener noreferrer">GooglePeak</a></span>
       <span><Link href="/privacy-policy/">Privacy Policy</Link><Link href="/disclaimer/">Disclaimer</Link></span>
     </div></div>
