@@ -24,7 +24,7 @@ const navItems = [
         ['Talaq (Divorce) in Islam', '/divorce-talaq-in-islam-types-and-quranic-references/'],
         ['Divorce Lawyer', '/divorce-lawyer-for-khula-divorce/'],
         ['Divorce Papers in Pakistan', '/divorce-papers-in-pakistan/'],
-        ['Divorce Lawyers in Pakistan', '/divorce-lawyers-in-pakistan-guide-matrimonial-laws-and-procedures/'],
+        ['Family Court Divorce Procedure', '/divorce-lawyers-in-pakistan-guide-matrimonial-laws-and-procedures/'],
       ]},
       { title: 'Custody & Guardianship', links: [
         ['Guardianship/Child Custody', '/guardianship-child-custody-law-in-pakistan/'],
@@ -37,7 +37,7 @@ const navItems = [
       { title: 'Online Marriage & Court Marriage', links: [
         ['Online Nikah/Online Marriage', '/online-nikah-online-marriage-in-islam-and-pakistan/'],
         ['Online Nikah Services', '/online-nikah-services-in-karachi-rawalpindi-islamabad-rahim-yar-khan-and-lahore/'],
-        ['Online Marriage/Online Nikah in Pakistan', '/online-marriage/'],
+        ['Online Marriage Through a Wakeel', '/online-marriage/'],
         ['Online Marriage Fees', '/online-marriage-fees-in-karachi-islamabad-rawalpindi/'],
         ['Nikah Registration', '/online-nikah-and-online-nikah-nama-registration-in-pakistan/'],
         ['Online Nikah Khawan', '/nikah-khawan-service/'],

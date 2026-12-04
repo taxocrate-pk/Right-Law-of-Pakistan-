@@ -53,7 +53,7 @@ const footerGroups = [
     ['Property Lawyers Karachi', '/property-lawyers-in-karachi/'], ['Property Disputes', '/property-disputes/'], ['Inheritance & Succession', '/succession-certificate-in-pakistan-for-legal-heirs/'], ['Corporate & Tax', '/corporate-tax-law-services/'], ['Company Registration', '/company-registration-service-karachi/'], ['Income Tax Lawyers', '/fbr-income-tax-return-filing-lawyers-pakistan/']
   ] },
   { title: 'Marriage & Documents', links: [
-    ['Court Marriage', '/court-marriage-procedure-in-pakistan/'], ['Online Nikah', '/online-marriage/'], ['Marriage Certificate', '/marriage-registration-certificate/'], ['Divorce Certificate', '/divorce-registration-certificate/'], ['Civil Certificates', '/civil-certificates-in-pakistan/'], ['Intellectual Property', '/intellectual-property-in-pakistan/']
+    ['Court Marriage', '/court-marriage-procedure-in-pakistan/'], ['Online Nikah', '/online-nikah-online-marriage-in-islam-and-pakistan/'], ['Marriage Certificate', '/marriage-registration-certificate/'], ['Divorce Certificate', '/divorce-registration-certificate/'], ['Civil Certificates', '/civil-certificates-in-pakistan/'], ['Intellectual Property', '/intellectual-property-in-pakistan/']
   ] },
   { title: 'Right Law Associates', links: [
     ['About Us', '/about-us/'], ['Our Attorneys', '/meet-our-attorneys/'], ['FAQs', '/faq/'], ['Legal Blog', '/blog/'], ['Contact Us', '/contact/']
