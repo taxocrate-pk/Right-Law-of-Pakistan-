@@ -25,7 +25,7 @@ export default function PropertyCityPage({ page }) {
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rightlaw.pk/' }, { '@type': 'ListItem', position: 2, name: 'Property Law in Pakistan', item: 'https://rightlaw.pk/property-law-in-pakistan/' }, { '@type': 'ListItem', position: 3, name: page.serviceName, item: url }] }
   ]
   if (page.reviewer && page.updated) graph.push(webPageSchema({ url, name: page.title, description: page.description, reviewer: page.reviewer, updated: page.updated }))
-  if (page.addresses?.length) graph.push({ '@type': 'LocalBusiness', '@id': `${url}#local`, name: `Right Law Associates — ${page.city}`, url, telephone: page.phone || firm.phone, areaServed: page.city, address: page.addresses.map(streetAddress => ({ '@type': 'PostalAddress', streetAddress, addressLocality: page.city, addressCountry: 'PK' })) })
+  if (page.addresses?.length) graph.push({ '@type': 'LocalBusiness', '@id': `${url}#local`, name: `Right Law Associates — ${page.city}`, url, telephone: page.phone || firm.phone, areaServed: page.city, address: page.addresses.map(streetAddress => ({ '@type': 'PostalAddress', streetAddress, addressLocality: /Islamabad/.test(streetAddress) ? 'Islamabad' : page.city, addressCountry: 'PK' })) })
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) }} />

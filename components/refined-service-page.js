@@ -7,9 +7,9 @@ import { firm, firmSecpSchema } from '../lib/legal-data'
 import CreditBlock, { webPageSchema } from './credit-block'
 
 export const serviceOffices = {
-  islamabad: { name: 'Islamabad Office', city: 'Islamabad', region: 'Islamabad Capital Territory', address: firm.offices.islamabad.address, phone: '+92 333 1127835', compact: '923331127835' },
-  lahore: { name: 'Lahore Office', city: 'Lahore', region: 'Punjab', address: firm.offices.lahore.address, phone: '+92 333 1127835', compact: '923331127835' },
-  dha: { name: 'DHA Office', city: 'Karachi', region: 'Sindh', address: firm.dhaBranchAddress, phone: '+92 333 1127835', compact: '923331127835' },
+  islamabad: { name: 'Head Office', city: 'Islamabad', region: 'Islamabad Capital Territory', address: firm.offices.islamabad.address, phone: '+92 333 1127835', compact: '923331127835' },
+  lahore: { name: 'Head Office', city: 'Islamabad', region: 'Islamabad Capital Territory', address: firm.offices.islamabad.address, phone: '+92 333 1127835', compact: '923331127835' },
+  dha: { name: 'DHA Office', city: 'Karachi', region: 'Sindh', address: firm.dhaBranchAddress + ' — by appointment', phone: '+92 333 1127835', compact: '923331127835' },
   jauhar: { name: 'Jauhar Office', city: 'Karachi', region: 'Sindh', address: firm.offices.karachiJohar.address, phone: '0333-1127835', compact: '923331127835' },
 }
 const counsel = [
@@ -32,7 +32,7 @@ export default function RefinedServicePage({ page }) {
   const schema = {'@context':'https://schema.org','@graph':[
     {'@type':'Organization','@id':'https://rightlaw.pk/#organization',name:firm.legalName,...firmSecpSchema,url:'https://rightlaw.pk/',telephone:firm.phone},
     ...(page.informative ? [{'@type':'Article','@id':`${url}#article`,headline:page.title,url,description:page.description,publisher:{'@id':'https://rightlaw.pk/#organization'},image:`https://rightlaw.pk${page.image}`}]:[{'@type':'LegalService','@id':`${url}#service`,name:page.title,url,serviceType:page.offer,areaServed:page.cities,provider:{'@id':'https://rightlaw.pk/#organization'}}]),
-    ...(!page.informative ? offices : []).map(o=>({'@type':['LegalService','LocalBusiness'],'@id':`https://rightlaw.pk/#${o.city.toLowerCase()}-${o.name.toLowerCase().replaceAll(' ','-')}`,name:`Right Law Associates — ${o.name}`,url:'https://rightlaw.pk/contact',telephone:`+${o.compact}`,address:{'@type':'PostalAddress',streetAddress:o.address,addressLocality:o.city,addressRegion:o.region,addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}})),
+    ...(!page.informative ? offices : []).map(o=>({'@type':['LegalService','LocalBusiness'],'@id':`https://rightlaw.pk/#${o.city.toLowerCase()}-${o.name.toLowerCase().replaceAll(' ','-')}`,name:`Right Law Associates — ${o.name}`,url:'https://rightlaw.pk/contact',telephone:`+${o.compact}`,address:{'@type':'PostalAddress',streetAddress:o.address.replace(/ — by appointment$/,''),addressLocality:o.city,addressRegion:o.region,addressCountry:'PK'},parentOrganization:{'@id':'https://rightlaw.pk/#organization'}})),
     {'@type':'ImageObject','@id':`${url}#service-image`,contentUrl:`https://rightlaw.pk${page.image}`,name:page.imageTitle,caption:page.caption,description:page.imageDescription,representativeOfPage:true},
     ...lawyers.map(l=>({'@type':'ImageObject',contentUrl:l.image.startsWith('https:')?l.image:`https://rightlaw.pk${l.image}`,name:l.name,caption:`${l.name}, ${l.designation}`,description:l.copy})),
     {'@type':'FAQPage',mainEntity:page.faqs.map(([q,a])=>({'@type':'Question',name:page.plainHeadings?q:titleCase(q),acceptedAnswer:{'@type':'Answer',text:a}}))},

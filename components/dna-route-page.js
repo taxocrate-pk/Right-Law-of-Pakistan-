@@ -127,8 +127,8 @@ export default function DnaRoutePage({ page, slug }) {
   // Karachi-only lawyers (RULES.md, owner 30 Nov 2026) appear only on Karachi/Hyderabad pages, never on multi-city pages that include Islamabad, Rawalpindi or Punjab
   const isKarachiSlug = /karachi|hyderabad/i.test(String(slug || '')) && !/islamabad|rawalpindi|lahore|faisalabad|multan|peshawar/i.test(String(slug || ''))
   const officeSummary = isKarachiOnly
-    ? 'Karachi offices: DHA Phase 7 and Gulistan-e-Jauhar. WhatsApp the central office number for an initial case assessment and document review.'
-    : 'Head Office: G-9 Markaz, Islamabad. Karachi branches: DHA Phase 7 and Gulistan-e-Jauhar. Lahore branch: Chauburji (visits by appointment only). WhatsApp the central office number for an initial case assessment and document review.'
+    ? 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Karachi branch offices: Munir Mobile Mall (Gulistan-e-Johar) and DHA Phase 7 (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
+    : 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Karachi branch offices: Munir Mobile Mall (Gulistan-e-Johar) and DHA Phase 7 (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
   const context = contextByCategory[page.category] || 'The correct legal route depends on the facts, jurisdiction, documents and relief required. A structured review should take place before filing, registration or settlement.'
   const related = page.related || relatedByCategory[page.category] || []
   const resources = specialResources[slug] || []
@@ -156,6 +156,12 @@ export default function DnaRoutePage({ page, slug }) {
 
   if (dissolution) schema['@graph'].push(
     {
+      '@type':['LegalService','LocalBusiness'], '@id':'https://rightlaw.pk/#head-office',
+      name:'Right Law Associates — Head Office, Islamabad', url:'https://rightlaw.pk/contact/',
+      telephone:'+923331127835', address:{'@type':'PostalAddress',streetAddress:firm.offices.islamabad.address,addressLocality:'Islamabad',addressRegion:'Islamabad Capital Territory',addressCountry:'PK'},
+      parentOrganization:{'@id':'https://rightlaw.pk/#organization'}
+    },
+    {
       '@type':['LegalService','LocalBusiness'], '@id':'https://rightlaw.pk/#dha-office',
       name:'Right Law Associates — DHA Karachi Office', url:'https://rightlaw.pk/contact/',
       telephone:'+923331127835', address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiDha.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},
@@ -163,7 +169,7 @@ export default function DnaRoutePage({ page, slug }) {
     },
     {
       '@type':['LegalService','LocalBusiness'], '@id':'https://rightlaw.pk/#johar-office',
-      name:'Right Law Associates — Gulistan-e-Jauhar Karachi Office', url:'https://rightlaw.pk/contact/',
+      name:'Right Law Associates — Gulistan-e-Johar Karachi Branch Office', url:'https://rightlaw.pk/contact/',
       telephone:firm.phone, address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiJohar.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},
       parentOrganization:{'@id':'https://rightlaw.pk/#organization'}
     }
@@ -197,9 +203,10 @@ export default function DnaRoutePage({ page, slug }) {
 
       {dissolution && <section style={{background:'#fff'}}><div className="container" style={{paddingTop:26}}>
         <h2>Karachi Consultation For Dissolution Of Marriage</h2>
-        <h3>DHA Phase 7 And Gulistan-e-Jauhar Offices</h3>
-        <p><strong>DHA Phase 7:</strong> {firm.offices.karachiDha.address}. Arrange an appointment on <a href="https://wa.me/923331127835">+92 333 1127835</a> or <a href="https://wa.me/923331127835">WhatsApp The DHA Office</a>.</p>
-        <p><strong>Gulistan-e-Jauhar:</strong> {firm.offices.karachiJohar.address}. Call <a href="https://wa.me/923331127835">{firm.phone}</a>. Bring your Nikah Nama, identification and any existing court papers for review.</p>
+        <h3>Head Office And Karachi Branch Offices</h3>
+        <p><strong>Head Office:</strong> {firm.offices.islamabad.address}.</p>
+        <p><strong>Branch Offices:</strong> {firm.offices.karachiJohar.address}. Call <a href="https://wa.me/923331127835">{firm.phone}</a>. Bring your Nikah Nama, identification and any existing court papers for review.</p>
+        <p><strong>DHA Phase 7:</strong> {firm.offices.karachiDha.address} (by appointment). Arrange an appointment on <a href="https://wa.me/923331127835">+92 333 1127835</a> or <a href="https://wa.me/923331127835">WhatsApp The DHA Office</a>.</p>
       </div></section>}
 
       <section className="section" style={{background:'#fff'}}>

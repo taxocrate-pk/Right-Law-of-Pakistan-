@@ -61,10 +61,9 @@ const footerGroups = [
 ]
 export function Footer() {
   const offices = [
-    ['Karachi — Johar', 'Supreme Corner, Johar Chowrangi'],
-    ['Karachi — DHA', 'Main Jami Commercial, Phase 7'],
     ['Head Office — Islamabad', 'Laraib Plaza, G-9 Markaz, Islamabad'],
-    ['Lahore', 'Al-Mairaj Arcade, Chauburji']
+    ['Branch Office — Karachi', 'Munir Mobile Mall, Block 17, Gulistan-e-Johar'],
+    ['Branch Office — Karachi DHA', 'DHA Phase 7 (Main Jami Commercial), by appointment']
   ]
   return <footer className="rightlaw-compact-footer" aria-label="Right Law Associates footer">
     <div className="container footer-grid">

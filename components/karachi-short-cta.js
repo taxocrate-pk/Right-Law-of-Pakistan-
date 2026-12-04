@@ -9,8 +9,9 @@ export default function KarachiShortCta() {
           <div>
             <h2 style={{fontSize:'clamp(21px,2.5vw,28px)',lineHeight:1.2,margin:'0 0 10px',color:'#173b35'}}>Karachi Legal Consultation — DHA And Gulistan-e-Jauhar</h2>
             <h3 style={{fontSize:17,lineHeight:1.35,margin:'0 0 8px',color:'#294f47'}}>Two Karachi Offices For Appointments And Document Review</h3>
-            <p style={{margin:'0 0 5px',lineHeight:1.55,color:'#263f39'}}><strong>DHA Office:</strong> {firm.dhaBranchAddress}. <a href="https://wa.me/923331127835">+92 333 1127835</a></p>
-            <p style={{margin:0,lineHeight:1.55,color:'#263f39'}}><strong>Gulistan-e-Jauhar Office:</strong> {firm.offices.karachiJohar.address}. <a href="https://wa.me/923331127835">0333-1127835</a></p>
+            <p style={{margin:'0 0 5px',lineHeight:1.55,color:'#263f39'}}><strong>Head Office:</strong> {firm.offices.islamabad.address}.</p>
+            <p style={{margin:'0 0 5px',lineHeight:1.55,color:'#263f39'}}><strong>Branch Offices:</strong> {firm.offices.karachiJohar.address}. <a href="https://wa.me/923331127835">0333-1127835</a></p>
+            <p style={{margin:0,lineHeight:1.55,color:'#263f39'}}>{firm.dhaBranchAddress} — by appointment. <a href="https://wa.me/923331127835">+92 333 1127835</a></p>
           </div>
           <div style={{display:'flex',gap:10,flexWrap:'wrap',justifyContent:'flex-start'}}>
             <a href="https://wa.me/923331127835" className="button button-dark">DHA WhatsApp</a>

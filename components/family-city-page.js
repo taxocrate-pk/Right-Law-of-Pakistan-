@@ -24,7 +24,7 @@ export default function FamilyCityPage({ pageKey }) {
   const located = page.offices.filter((o) => o.address)
   const graph = [
     { '@type': 'LegalService', '@id': `${url}#service`, name: `Family Lawyers in ${page.city}`, url, description: page.description, telephone: `+${digits(page.offices[0].phone)}`, areaServed: { '@type': 'City', name: page.city }, image: `https://rightlaw.pk${page.image}`, provider: { '@type': 'Organization', '@id': 'https://rightlaw.pk/#organization', name: firm.legalName, url: 'https://rightlaw.pk/' } },
-    ...located.map((o, i) => ({ '@type': 'LocalBusiness', '@id': `${url}#office-${i + 1}`, name: `Right Law Associates — ${o.name}`, url, telephone: `+${digits(o.phone)}`, address: { '@type': 'PostalAddress', streetAddress: o.address, addressLocality: page.city, addressRegion: page.province, addressCountry: 'PK' } })),
+    ...located.map((o, i) => ({ '@type': 'LocalBusiness', '@id': `${url}#office-${i + 1}`, name: `Right Law Associates — ${o.name}`, url, telephone: `+${digits(o.phone)}`, address: { '@type': 'PostalAddress', streetAddress: o.address, addressLocality: /Islamabad/.test(o.address) ? 'Islamabad' : page.city, ...(/Islamabad/.test(o.address) ? {} : { addressRegion: page.province }), addressCountry: 'PK' } })),
     { '@type': 'FAQPage', mainEntity: page.faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rightlaw.pk/' }, { '@type': 'ListItem', position: 2, name: 'Family Law in Pakistan', item: 'https://rightlaw.pk/family-law-in-pakistan/' }, { '@type': 'ListItem', position: 3, name: `Family Lawyers in ${page.city}`, item: url }] },
   ]
