@@ -148,7 +148,7 @@ export default function SecondMarriageArticle({language='en'}){
     </div>
    </section>
    <article style={styles.section}><div style={styles.container}>
-    {isUr&&<figure style={{margin:'0 0 22px'}}><Image src="/images/second-marriage-permission-urdu-lead.webp" width={1200} height={800} loading="lazy" sizes="(max-width: 960px) 100vw, 916px" alt="یونین کونسل کے دفتر میں ایک شخص اہلکار سے دوسری شادی کی اجازت کی درخواست پر بات کر رہا ہے (علامتی تصویر)" style={{width:'100%',height:'auto',borderRadius:6}}/></figure>}
+    {isUr&&<figure style={{margin:'0 0 22px'}}><Image src="/images/second-marriage-permission-urdu-lead.webp" width={1200} height={800} loading="eager" fetchPriority="high" sizes="(max-width: 960px) 100vw, 916px" alt="یونین کونسل کے دفتر میں ایک شخص اہلکار سے دوسری شادی کی اجازت کی درخواست پر بات کر رہا ہے (علامتی تصویر)" style={{width:'100%',height:'auto',borderRadius:6}}/></figure>}
     <aside style={styles.notice}><strong>{isUr?'قانونی انتباہ:':'Legal distinction:'}</strong> {isUr?'یہ نمونہ کسی یونین کونسل کا جاری کردہ اجازت نامہ نہیں۔ اصل اجازت متعلقہ ثالثی کونسل سے قانون کے مطابق حاصل کی جائے۔':'A downloadable specimen is not permission to remarry. Actual prior written authorization can only come from the competent Arbitration Council.'}</aside>
     {sections.map(([head,p1,p2],i)=><section key={head} id={'section-'+(i+1)}><h2 style={styles.h2}>{head}</h2><p style={styles.p}>{p1}</p><p style={styles.p}>{p2}</p>{!isUr&&[1,3,5].includes(i)&&<SectionImage slug="second-marriage-permission-in-pakistan" index={[1,3,5].indexOf(i)}/>}</section>)}
     <section id="free-forms">

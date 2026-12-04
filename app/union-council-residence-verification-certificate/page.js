@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Footer } from '../../components/legal-site'
 import CreditBlock, { reviewerProfiles, webPageSchema } from '../../components/credit-block'
 
@@ -33,6 +34,7 @@ const faqs = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
+    { '@type': 'ImageObject', '@id': `${PAGE_URL}#lead-image`, contentUrl: 'https://rightlaw.pk/images/union-council-residence-certificate-office.webp', width: 1200, height: 800, caption: 'Residence verification at a Union Council office (illustrative)' },
     webPageSchema({ url: PAGE_URL, name: 'Union Council Residence Verification Certificate - Free Download', description: metadata.description, reviewer: reviewerProfiles.mohsin, updated: UPDATED }),
     { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rightlaw.pk/' }, { '@type': 'ListItem', position: 2, name: 'Civil Certificates', item: 'https://rightlaw.pk/civil-certificates-in-pakistan/' }, { '@type': 'ListItem', position: 3, name: 'Residence Verification Certificate', item: PAGE_URL }] },
@@ -66,7 +68,13 @@ export default function UnionCouncilResidenceCertificatePage() {
         </div>
       </section>
 
-      <section className="container" style={{ paddingTop: 42, paddingBottom: 48, maxWidth: 940 }}>
+      <section className="container" style={{ paddingTop: 32, maxWidth: 940 }}>
+        <figure style={{ margin: 0 }}>
+          <Image src="/images/union-council-residence-certificate-office.webp" alt="Illustrative scene: a Pakistani couple at a Union Council office while a clerk checks their residence document" width={1200} height={800} loading="eager" fetchPriority="high" unoptimized style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 6 }} />
+        </figure>
+      </section>
+
+      <section className="container" style={{ paddingTop: 30, paddingBottom: 48, maxWidth: 940 }}>
         <h2 style={{ color: '#173b35', fontSize: 28, lineHeight: 1.25, margin: '0 0 12px' }}>What Is A Union Council Residence Verification Certificate?</h2>
         <p style={{ color: '#33443e', lineHeight: 1.75, margin: '0 0 14px' }}>
           It is a local record or letter used to verify a person’s stated residential address within a Union Council’s area. Depending on local practice, the office may check the address and supporting records before issuing its own certificate. There is no single nationwide form or checklist that every Union Council must use for every purpose, so the applicant should ask the relevant office which document it accepts.
