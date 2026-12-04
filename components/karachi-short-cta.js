@@ -15,7 +15,7 @@ export default function KarachiShortCta() {
           </div>
           <div style={{display:'flex',gap:10,flexWrap:'wrap',justifyContent:'flex-start'}}>
             <a href="https://wa.me/923331127835" className="button button-dark">DHA WhatsApp</a>
-            <a href="https://wa.me/923331127835" className="button button-dark">Jauhar WhatsApp</a>
+            <a href="https://wa.me/923331127835" className="button button-dark">Munir Mobile Mall WhatsApp</a>
             <Link href="/contact/" className="button button-gold">Book Consultation</Link>
           </div>
         </div>

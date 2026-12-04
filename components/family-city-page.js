@@ -22,8 +22,10 @@ export default function FamilyCityPage({ pageKey }) {
   const page = familyCityPages[pageKey]
   const url = `https://rightlaw.pk/${page.slug}/`
   const located = page.offices.filter((o) => o.address)
+  const headOffice = page.showHeadOffice ? { name: 'Head Office', address: firm.offices.islamabad.address, phone: firm.phone } : null
   const graph = [
     { '@type': 'LegalService', '@id': `${url}#service`, name: `Family Lawyers in ${page.city}`, url, description: page.description, telephone: `+${digits(page.offices[0].phone)}`, areaServed: { '@type': 'City', name: page.city }, image: `https://rightlaw.pk${page.image}`, provider: { '@type': 'Organization', '@id': 'https://rightlaw.pk/#organization', name: firm.legalName, url: 'https://rightlaw.pk/' } },
+    ...(headOffice ? [{ '@type': 'LocalBusiness', '@id': 'https://rightlaw.pk/#head-office', name: 'Right Law Associates — Head Office, Islamabad', url, telephone: `+${digits(headOffice.phone)}`, address: { '@type': 'PostalAddress', streetAddress: headOffice.address, addressLocality: 'Islamabad', addressRegion: 'Islamabad Capital Territory', addressCountry: 'PK' } }] : []),
     ...located.map((o, i) => ({ '@type': 'LocalBusiness', '@id': `${url}#office-${i + 1}`, name: `Right Law Associates — ${o.name}`, url, telephone: `+${digits(o.phone)}`, address: { '@type': 'PostalAddress', streetAddress: o.address, addressLocality: /Islamabad/.test(o.address) ? 'Islamabad' : page.city, ...(/Islamabad/.test(o.address) ? {} : { addressRegion: page.province }), addressCountry: 'PK' } })),
     { '@type': 'FAQPage', mainEntity: page.faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rightlaw.pk/' }, { '@type': 'ListItem', position: 2, name: 'Family Law in Pakistan', item: 'https://rightlaw.pk/family-law-in-pakistan/' }, { '@type': 'ListItem', position: 3, name: `Family Lawyers in ${page.city}`, item: url }] },
@@ -49,6 +51,7 @@ export default function FamilyCityPage({ pageKey }) {
         <figure style={{ margin: '0 0 28px' }}><Image src={page.image} width={1600} height={700} sizes="(max-width: 800px) 100vw, 940px" priority alt={page.alt} style={{ width: '100%', height: 'auto', display: 'block' }} /></figure>
         <h2>Where to Meet Our Family Lawyers in {page.city}</h2>
         <h3>{page.offices.length > 1 ? `Two ${page.city} Offices` : located.length ? `Our ${page.city} Office` : `Appointments in ${page.city}`}</h3>
+        {headOffice && <p><strong>{headOffice.name}:</strong> {headOffice.address}.</p>}
         {page.offices.map((o) => <p key={o.name}><strong>{o.name}:</strong> {o.address ? `${o.address}. ` : 'Appointments are arranged by phone; the meeting place is confirmed when you book. '}Call or WhatsApp <a href={`https://wa.me/${digits(o.phone)}`}>{o.phone}</a>.</p>)}
         <h2>Lawyers Handling Family Cases in {page.city}</h2>
         {/* Lawyers with photos first, side by side; text-only profiles follow in their own row */}
