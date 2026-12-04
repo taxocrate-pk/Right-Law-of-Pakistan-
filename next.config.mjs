@@ -15,6 +15,8 @@ const nextConfig = {
       { source: '/divorce-or-talaq-in-islam-types-of-talaq-divorce/', destination: '/divorce-talaq-in-islam-types-and-quranic-references/', permanent: true },
       { source: '/best-female-family-divorce-khula-lawyers-in-karachi-islamabad-lahore/', destination: '/best-family-and-divorce-lawyer-and-lady-advocate-in-karachi-sobia-mohsin-shah-legal-expertise-in-family-law/', permanent: true },
       { source: '/become-filer-in-pakistan-filer-guide-2026/', destination: '/fbr-income-tax-return-filing-lawyers-pakistan/', permanent: true },
+      { source: '/death-certificate/', destination: '/nadra-computerized-death-certificate-online-verification-check/', permanent: true },
+      { source: '/marriage-services-court-marriage-online-nikah-registration-shadi/', destination: '/court-marriage-online-marriage-nikah-khawan-services-pakistan/', permanent: true },
     ]
   },
   async headers() {
