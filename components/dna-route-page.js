@@ -74,14 +74,6 @@ const specialResources = {
     ['Company Registration Pakistan', 'https://companyregistration.com.pk/'],
     ['Taxocrate', 'https://taxocrate.com/'],
   ],
-  'succession-certificate-in-pakistan-for-legal-heirs': [
-    ['National Database And Registration Authority (NADRA)', 'https://www.nadra.gov.pk/'],
-    ['Qanoon House', 'https://qanoonhouse.com/'],
-  ],
-  'succession-certificate-letter-of-administration': [
-    ['National Database And Registration Authority (NADRA)', 'https://www.nadra.gov.pk/'],
-    ['Qanoon House', 'https://qanoonhouse.com/'],
-  ],
   'property-disputes': [
     ['Pakistan Code', 'https://pakistancode.gov.pk/'],
     ['Karachi Lawyers', 'https://karachilawyers.com.pk/'],

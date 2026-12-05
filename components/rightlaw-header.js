@@ -46,7 +46,7 @@ const navItems = [
         ['Marriage in Islam', '/marriage-marriage-in-islam-importance-of-marriage-in-islam/'],
         ['Shara’i Nikah', '/sharai-nikah-without-registration/'],
         ['Court Marriage Procedure', '/court-marriage-procedure-in-pakistan/'],
-        ['Court Marriage Services', '/court-marriage-in-pakistan-legal-framework/'],
+        ['Court Marriage Legal Framework', '/court-marriage-in-pakistan-legal-framework/'],
         ['Court Marriage Pakistan', '/court-marriage-online-marriage-nikah-khawan-services-pakistan/'],
         ['Court Marriage In Islamabad & Rawalpindi', '/court-marriage-in-islamabad-and-rawalpindi/'],
         ['Court Marriage In Lahore', '/court-marriage-in-lahore-legal-union/'],
@@ -59,7 +59,7 @@ const navItems = [
   {
     label: 'Civil Certificates', href: '/civil-certificates-in-pakistan/',
     groups: [{ title: 'Civil Certificates', links: [
-      ['Succession Certificate', '/succession-certificate-letter-of-administration/'],
+      ['Letter Of Administration', '/succession-certificate-letter-of-administration/'],
       ['Marriage Certificate', '/marriage-registration-certificate/'],
       ['Divorce Certificate', '/divorce-registration-certificate/'],
       ['Death Certificate', '/nadra-computerized-death-certificate-online-verification-check/'],
