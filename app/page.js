@@ -26,7 +26,7 @@ export default function Page() {
         ...firmSecpSchema,
         alternateName: 'RightLaw.pk',
         url: 'https://rightlaw.pk/',
-        telephone: '+92 333 1127835',
+        telephone: '+92 331 6644789',
       },
       {
         '@type': 'LegalService',
@@ -34,7 +34,7 @@ export default function Page() {
         name: 'Right Law Associates',
         url: 'https://rightlaw.pk/',
         areaServed: 'Pakistan',
-        telephone: '+92 333 1127835',
+        telephone: '+92 331 6644789',
         provider: { '@id': 'https://rightlaw.pk/#organization' },
         serviceType: ['Family Law', 'Property Law', 'Corporate Law', 'Tax Law', 'Civil Law', 'Succession Law'],
       },

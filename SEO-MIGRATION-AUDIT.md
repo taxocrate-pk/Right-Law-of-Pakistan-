@@ -12,7 +12,7 @@ The existing public RightLaw.pk URL structure is the migration authority. Existi
 - Published WordPress posts: 77
 - Total published page/post records reviewed: 166
 - Homepage: `/`
-- Primary current contact number for Karachi/general use in the Next.js build: `+92 333 1127835`
+- Primary current contact number for Karachi/general use in the Next.js build: `+92 331 6644789`
 
 ## Exact route collision found
 

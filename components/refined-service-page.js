@@ -7,10 +7,10 @@ import { firm, firmSecpSchema } from '../lib/legal-data'
 import CreditBlock, { webPageSchema } from './credit-block'
 
 export const serviceOffices = {
-  islamabad: { name: 'Head Office', city: 'Islamabad', region: 'Islamabad Capital Territory', address: firm.offices.islamabad.address, phone: '+92 333 1127835', compact: '923331127835' },
-  lahore: { name: 'Lahore Office', city: 'Lahore', region: 'Punjab', address: firm.offices.lahore.address, phone: '+92 333 1127835', compact: '923331127835' },
-  dha: { name: 'DHA Office', city: 'Karachi', region: 'Sindh', address: firm.dhaBranchAddress + ' — by appointment', phone: '+92 333 1127835', compact: '923331127835' },
-  jauhar: { name: 'Munir Mobile Mall Office', city: 'Karachi', region: 'Sindh', address: firm.offices.karachiJohar.address, phone: '0333-1127835', compact: '923331127835' },
+  islamabad: { name: 'Head Office', city: 'Islamabad', region: 'Islamabad Capital Territory', address: firm.offices.islamabad.address, phone: '+92 331 6644789', compact: '923316644789' },
+  lahore: { name: 'Lahore Office', city: 'Lahore', region: 'Punjab', address: firm.offices.lahore.address, phone: '+92 331 6644789', compact: '923316644789' },
+  dha: { name: 'DHA Office', city: 'Karachi', region: 'Sindh', address: firm.dhaBranchAddress + ' — by appointment', phone: '+92 331 6644789', compact: '923316644789' },
+  jauhar: { name: 'Munir Mobile Mall Office', city: 'Karachi', region: 'Sindh', address: firm.offices.karachiJohar.address, phone: '0331-6644789', compact: '923316644789' },
 }
 const counsel = [
   { name: 'S. M. Akhtar Rizvi', designation: 'Advocate Supreme Court', image: '/images/syed-akhtar-rizvi.webp', copy: 'Senior Supreme Court advocate associated with our team. Provides experienced appellate legal guidance where appropriate; attendance and representation are arranged individually.', href: 'https://scbap.com/wp-content/uploads/2025/11/Directory-2025-26.pdf', label: 'SCBAP Directory (PDF)' },
