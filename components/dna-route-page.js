@@ -119,8 +119,8 @@ export default function DnaRoutePage({ page, slug }) {
   // Karachi-only lawyers (RULES.md, owner 30 Nov 2026) appear only on Karachi/Hyderabad pages, never on multi-city pages that include Islamabad, Rawalpindi or Punjab
   const isKarachiSlug = /karachi|hyderabad/i.test(String(slug || '')) && !/islamabad|rawalpindi|lahore|faisalabad|multan|peshawar/i.test(String(slug || ''))
   const officeSummary = isKarachiOnly
-    ? 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Karachi branch offices: Munir Mobile Mall (Gulistan-e-Johar) and DHA Phase 7 (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
-    : 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Branch offices: Munir Mobile Mall (Gulistan-e-Johar) and DHA Phase 7 (by appointment) in Karachi, Al-Mairaj Arcade, Chauburji in Lahore, and Al-Hameed Plaza, Marir Hassan Chowk in Rawalpindi (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
+    ? 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Karachi branch offices: Gulistan-e-Johar and DHA Phase 7 (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
+    : 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Branch offices: Gulistan-e-Johar and DHA Phase 7 (by appointment) in Karachi, Lahore, Lahore in Lahore, and Rawalpindi in Rawalpindi (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
   const context = contextByCategory[page.category] || 'The correct legal route depends on the facts, jurisdiction, documents and relief required. A structured review should take place before filing, registration or settlement.'
   const related = page.related || relatedByCategory[page.category] || []
   const resources = specialResources[slug] || []
@@ -153,18 +153,6 @@ export default function DnaRoutePage({ page, slug }) {
       telephone:'+923316644789', address:{'@type':'PostalAddress',streetAddress:firm.offices.islamabad.address,addressLocality:'Islamabad',addressRegion:'Islamabad Capital Territory',addressCountry:'PK'},
       parentOrganization:{'@id':'https://rightlaw.pk/#organization'}
     },
-    {
-      '@type':['LegalService','LocalBusiness'], '@id':'https://rightlaw.pk/#dha-office',
-      name:'Right Law Associates — DHA Karachi Office', url:'https://rightlaw.pk/contact/',
-      telephone:'+923316644789', address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiDha.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},
-      parentOrganization:{'@id':'https://rightlaw.pk/#organization'}
-    },
-    {
-      '@type':['LegalService','LocalBusiness'], '@id':'https://rightlaw.pk/#johar-office',
-      name:'Right Law Associates — Gulistan-e-Johar Karachi Branch Office', url:'https://rightlaw.pk/contact/',
-      telephone:firm.phone, address:{'@type':'PostalAddress',streetAddress:firm.offices.karachiJohar.address,addressLocality:'Karachi',addressRegion:'Sindh',addressCountry:'PK'},
-      parentOrganization:{'@id':'https://rightlaw.pk/#organization'}
-    }
   )
 
   const cell = {border:'1px solid #d9e1de',padding:12}
