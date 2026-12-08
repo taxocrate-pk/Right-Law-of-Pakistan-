@@ -142,7 +142,7 @@ export default function SecondMarriageArticle({language='en'}){
     <div style={styles.container}>
      <p style={{...styles.p,color:'#17604b',fontWeight:700,fontSize:13,letterSpacing:isUr?'normal':'0.09em',textTransform:isUr?'none':'uppercase'}}>{isUr?'قانونی رہنمائی اور مفت نمونہ':'Pakistan Family Law · Research Guide and Sample Forms'}</p>
      <h1 style={styles.h1}>{title}</h1>
-     <p style={{...styles.p,maxWidth:900}}>{lead}</p>
+     <p style={{...styles.p,maxWidth:900}}>{lead}</p><h2 style={styles.h2}>{isUr?'دوسری شادی کا اجازت نامہ: دفعہ 6 اور یونین کونسل کا طریقہ کار':'Second Marriage Permission Certificate in Pakistan: Union Council Process'}</h2>
      <p><Link href={other} style={{color:'#173b35',fontWeight:700,textDecoration:'underline'}}>{linkText}</Link></p>
      <div style={{display:'flex',gap:10,flexWrap:'wrap'}}><a href="#free-forms" style={styles.button}>{isUr?'مفت فارم دیکھیں':'View Free Sample Forms'}</a><a href="#legal-sources" style={{...styles.button,background:'#c49a5a',color:'#18332d'}}>{isUr?'قانونی حوالے':'Read Legal Sources'}</a></div>
     </div>
