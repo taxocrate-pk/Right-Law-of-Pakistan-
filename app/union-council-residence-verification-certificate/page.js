@@ -60,7 +60,7 @@ export default function UnionCouncilResidenceCertificatePage() {
       <section style={{ background: '#173b35', color: '#fff', padding: '64px 0 52px' }}>
         <div className="container">
           <p style={{ color: '#f4dfbb', fontSize: 13, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', margin: '0 0 14px' }}>Civil Certificate Guide And Sample Form</p>
-          <h1 style={{ color: '#fff', fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 'clamp(34px, 5vw, 54px)', lineHeight: 1.12, maxWidth: 900, margin: '0 0 18px' }}>Union Council Residence Verification Certificate - Free Download</h1>
+          <h1 style={{ color: '#fff', fontFamily: 'Arial, Helvetica, sans-serif', fontSize: 'clamp(34px, 5vw, 54px)', lineHeight: 1.12, maxWidth: 900, margin: '0 0 18px' }}>Union Council Residence Verification Certificate - Free Download</h1><p style={{margin:"12px 0 0"}}><a href="https://wa.me/923316644789" target="_blank" rel="noopener" style={{display:"inline-block",background:"#fff",color:"#173b35",padding:"10px 18px",fontWeight:700,textDecoration:"none"}}>WhatsApp 0331-6644789</a></p>
           <p style={{ color: '#f3f6f4', maxWidth: 820, lineHeight: 1.75, fontSize: 17, margin: '0 0 26px' }}>
             A Union Council residence verification certificate is supporting evidence that may be requested to confirm where an applicant lives. It can help with a domicile or Permanent Residence Certificate (PRC) application when the relevant authority asks for it. The Union Council certificate is not itself a domicile or PRC. Read the practical uses below, confirm the checklist with the receiving office, and download the blank sample.
           </p>
