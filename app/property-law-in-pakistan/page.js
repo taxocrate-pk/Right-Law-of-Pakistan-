@@ -44,7 +44,7 @@ const faqs = [
   ['Can A Property Dispute Be Settled?', 'A lawful negotiated settlement may be possible. It should identify each party’s rights, possession, consideration and the documents or registration required for implementation, including any court approval where applicable.'],
   ['How Long Does Property Litigation Take?', 'Timing depends on service, contested issues, evidence, interim proceedings, court workload and possible appeals. A responsible estimate requires reviewing the file; a fixed outcome or completion date cannot be assumed.'],
   ['How Are Property Legal Fees Agreed?', 'Fees depend on document volume, transaction value and complexity, drafting, filing and representation required. Confirm the agreed scope and expenses before work begins.'],
-  ['How Do I Contact Right Law Associates?', 'Call or WhatsApp +92 333 1127835 with the property location, a concise description and available documents. Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Branch Offices: Munir Mobile Mall, Block 17, Gulistan-e-Johar, Karachi, and DHA Phase 7 (Main Jami Commercial), Karachi, by appointment; Al-Mairaj Arcade, Chauburji Chowk, Lahore; Al-Hameed Plaza, Marir Hassan Chowk, Rawalpindi, by appointment.'],
+  ['How Do I Contact Right Law Associates?', 'Call or WhatsApp +92 331 6644789 with the property location, a concise description and available documents. Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Branch Offices: Gulistan-e-Johar, Karachi, and DHA Phase 7, Karachi, by appointment; Lahore; Rawalpindi, by appointment.'],
 ]
 
 export default function PropertyLawPage() {
@@ -61,7 +61,7 @@ export default function PropertyLawPage() {
         <p className="eyebrow gold">Property Law • Pakistan</p>
         <h1>Property Lawyers In Pakistan | Property Lawyers for Title, Transfers and Disputes</h1>
         <p className="hero-lede">Right Law Associates helps owners, buyers and legal heirs assess property records, protect their interests and choose the correct transaction or litigation route.</p>
-        <p className="property-office-line">Head Office: Laraib Plaza, G-9 Markaz, Islamabad · Branch Offices: Munir Mobile Mall, Gulistan-e-Johar, Karachi · DHA Phase 7, Karachi (by appointment) · Al-Mairaj Arcade, Chauburji, Lahore · Al-Hameed Plaza, Rawalpindi (by appointment)</p>
+        <p className="property-office-line">Head Office: Laraib Plaza, G-9 Markaz, Islamabad · Branch Offices: Gulistan-e-Johar, Karachi · DHA Phase 7, Karachi (by appointment) · Lahore, Lahore, Lahore · Rawalpindi, Rawalpindi (by appointment)</p>
         <div className="hero-actions"><Link href="/contact/" className="button button-gold">Consult A Property Lawyer</Link><a href={`https://wa.me/${String(firm.phone).replace(/\D/g, "").replace(/^0/, "92")}`} className="button button-outline-light">Call {firm.phone}</a><a href={`https://wa.me/${firm.whatsapp}`} className="text-link light-link">WhatsApp</a></div>
       </div></section>
       <KarachiShortCta />
