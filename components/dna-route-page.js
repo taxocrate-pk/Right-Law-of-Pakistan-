@@ -120,7 +120,7 @@ export default function DnaRoutePage({ page, slug }) {
   const isKarachiSlug = /karachi|hyderabad/i.test(String(slug || '')) && !/islamabad|rawalpindi|lahore|faisalabad|multan|peshawar/i.test(String(slug || ''))
   const officeSummary = isKarachiOnly
     ? 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Karachi branch offices: Gulistan-e-Johar and DHA Phase 7 (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
-    : 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Branch offices: Gulistan-e-Johar and DHA Phase 7 (by appointment) in Karachi, Lahore, Lahore in Lahore, and Rawalpindi in Rawalpindi (by appointment). WhatsApp the central office number for an initial case assessment and document review.'
+    : 'Head Office: Laraib Plaza, G-9 Markaz, Islamabad. Branch offices: Gulistan-e-Johar and DHA Phase 7 in Karachi, plus Lahore and Rawalpindi (all by appointment). WhatsApp the central office number for an initial case assessment and document review.'
   const context = contextByCategory[page.category] || 'The correct legal route depends on the facts, jurisdiction, documents and relief required. A structured review should take place before filing, registration or settlement.'
   const related = page.related || relatedByCategory[page.category] || []
   const resources = specialResources[slug] || []
